@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="icons/icon-192.png">
+<title>RIAMO Shop | Gestion du catalogue</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--bg:#0b0b0b;--card:#151515;--line:#2a2a2a;--gold:#d4af37;--text:#f4efe3;--muted:#9a9484;--red:#e5484d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 120px}
+h1{font-size:22px;margin:8px 0 4px}
+h2{font-size:18px;margin:0 0 12px;color:var(--gold)}
+p.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+input[type=text],input[type=number],textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:#0b0b0b;color:var(--text);font-size:16px;font-family:inherit}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button,.btn{font:inherit;font-weight:600;padding:12px 16px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;min-height:44px}
+button.gold{background:var(--gold);color:#0b0b0b}
+button.red{border-color:var(--red);color:var(--red)}
+button.small{padding:8px 12px;min-height:40px;font-size:14px}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item .t{flex:1 1 150px}
+.item:last-child{border-bottom:0}
+.item img{width:48px;height:60px;object-fit:cover;border-radius:6px;background:#e9ebea;flex:0 0 auto}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block}
+.item .t span{color:var(--muted);font-size:13px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:8px}
+.ph{border:1px solid var(--line);border-radius:10px;padding:8px;background:#0b0b0b}
+.ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;background:#e9ebea}
+.ph select{padding:8px;font-size:14px;margin-top:6px}
+.ph .acts{display:flex;gap:6px;margin-top:6px}
+.ph .acts button{flex:1;padding:6px;min-height:36px;font-size:13px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.sizes label{display:flex;align-items:center;gap:6px;margin:0;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+.sizes input{width:18px;height:18px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0b0b0bee;border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.msg{font-size:14px;margin:8px 0 0;min-height:20px}
+.ok{color:#5fd38d}.err{color:var(--red)}
+.hint{font-size:13px;color:var(--muted);margin:4px 0 0}
+.chk{display:flex;align-items:center;gap:8px;margin:14px 0 0;color:var(--text);font-size:15px}
+.chk input{width:20px;height:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<img src="icons/logo-header.png" alt="RIAMO Shop" style="display:block;margin:8px auto 4px;width:140px;height:auto">
+<h1 style="text-align:center">Gestion du catalogue</h1>
+<p class="sub">Ajoute ou modifie un article, puis télécharge le site mis à jour et dépose-le sur Cloudflare Pages. Rien n'est publié tant que tu n'as pas redéposé le fichier.</p>
+
+<div class="box" id="boxBoutique">
+<h2>Livraison et boutique</h2>
+<label>Nom d'utilisateur du bot Telegram (sans @)</label>
+<input type="text" id="b_bot" placeholder="ex. RiamoShopBot">
+<div class="two">
+<div><label>Délai de livraison</label><input type="text" id="b_delai" placeholder="ex. 5 à 7 jours après confirmation"></div>
+<div><label>Prix de la livraison</label><input type="text" id="b_prix" placeholder="ex. 4,90 € ou Offerte"></div>
+</div>
+<div class="two">
+<div><label>Livraison offerte dès (en €, facultatif)</label><input type="number" id="b_offerte" inputmode="decimal" placeholder="ex. 80"></div>
+<div><label>Mode d'envoi (facultatif)</label><input type="text" id="b_mode" placeholder="ex. Colissimo suivi"></div>
+</div>
+<label>Délai de retour</label>
+<input type="text" id="b_retours" placeholder="ex. 14 jours">
+<p class="hint">Ces informations s'affichent sur le site et dans le message envoyé au client par le bot.</p>
+</div>
+
+<div class="box" id="boxListe">
+<h2>Mes articles</h2>
+<div id="liste"></div>
+<p style="margin:12px 0 0"><button class="gold" id="btnNew" type="button">+ Ajouter un article</button></p>
+</div>
+
+<div class="box" id="boxForm" hidden>
+<h2 id="formTitre">Nouvel article</h2>
+<label>Nom de l'article *</label>
+<input type="text" id="f_nom" placeholder="ex. Doudoune courte à capuche">
+<div class="two">
+<div><label>Marque (facultatif)</label><input type="text" id="f_marque" placeholder="ex. Kymaxx"></div>
+<div><label>Couleurs (séparées par une virgule)</label><input type="text" id="f_couleurs" placeholder="ex. Noir, Bleu marine"></div>
+</div>
+<label>Description</label>
+<textarea id="f_desc" placeholder="Une ou deux phrases pour donner envie"></textarea>
+<label>Caractéristiques (une par ligne)</label>
+<textarea id="f_feat" placeholder="Capuche amovible&#10;Poches zippées&#10;Doublure chaude"></textarea>
+<div class="two">
+<div><label>Prix de vente (€) *</label><input type="number" id="f_prix" inputmode="decimal" step="0.01"></div>
+<div><label>Ancien prix barré (€, facultatif)</label><input type="number" id="f_barre" inputmode="decimal" step="0.01"></div>
+</div>
+<label>Tailles disponibles</label>
+<div class="sizes" id="f_tailles"></div>
+<label>Autres tailles (séparées par une virgule, ex. 40, 42, 44)</label>
+<input type="text" id="f_tailles2">
+<label>Livraison pour cet article (facultatif, remplace la livraison générale)</label>
+<input type="text" id="f_livraison" placeholder="ex. Expédié sous 10 jours">
+<label class="chk"><input type="checkbox" id="f_indispo"> Article épuisé (affiché mais non commandable)</label>
+
+<label style="margin-top:16px">Photos (la première est la photo principale)</label>
+<input type="file" id="f_files" accept="image/*" multiple>
+<p class="hint">Choisis plusieurs photos d'un coup. Elles sont réduites automatiquement pour que le site reste rapide.</p>
+<div class="photos" id="photos"></div>
+
+<p class="msg" id="formMsg"></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+<button class="gold" id="btnSave" type="button">Enregistrer l'article</button>
+<button id="btnCancel" type="button">Annuler</button>
+</div>
+</div>
+</div>
+
+<div class="bar">
+<button class="gold" id="btnZip" type="button">Télécharger le site mis à jour</button>
+<span class="msg" id="zipMsg" style="align-self:center;margin:0"></span>
+</div>
+
+<script>
+var SIZES = ["S","M","L","XL","XXL"];
+var data = {boutique:{telegram_bot:"",livraison:{delai:"",prix:"",offerteDes:null,mode:""},retours:"14 jours"}, produits:[]};
+var newFiles = {};          // chemin -> Blob (photos ajoutées pendant cette session)
+var cur = null, curIsNew = false;
+
+function $(id){ return document.getElementById(id); }
+function say(id, txt, cls){ var e = $(id); e.textContent = txt || ""; e.className = "msg" + (cls ? " " + cls : ""); }
+function slug(s){ return String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,18) || "article"; }
+function srcOf(img){ return newFiles[img.src] ? URL.createObjectURL(newFiles[img.src]) : img.src; }
+function money(n){ return Number(n).toLocaleString("fr-FR",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}) + " €"; }
+
+function loadBoutique(){
+  var b = data.boutique, l = b.livraison || {};
+  $("b_bot").value = b.telegram_bot || ""; $("b_delai").value = l.delai || ""; $("b_prix").value = l.prix || "";
+  $("b_offerte").value = l.offerteDes || ""; $("b_mode").value = l.mode || ""; $("b_retours").value = b.retours || "";
+}
+function readBoutique(){
+  data.boutique = {
+    telegram_bot: $("b_bot").value.trim().replace(/^@/,""),
+    livraison: {delai: $("b_delai").value.trim(), prix: $("b_prix").value.trim(),
+      offerteDes: $("b_offerte").value ? Number($("b_offerte").value) : null, mode: $("b_mode").value.trim()},
+    retours: $("b_retours").value.trim() || "14 jours"
+  };
+}
+
+function renderListe(){
+  var box = $("liste"); box.textContent = "";
+  if (!data.produits.length) { var p = document.createElement("p"); p.className = "hint"; p.textContent = "Aucun article pour l'instant."; box.appendChild(p); }
+  data.produits.forEach(function(p, i){
+    var row = document.createElement("div"); row.className = "item";
+    var im = document.createElement("img"); im.alt = ""; if (p.images && p.images[0]) im.src = srcOf(p.images[0]); row.appendChild(im);
+    var t = document.createElement("div"); t.className = "t";
+    var b = document.createElement("b"); b.textContent = p.nom; t.appendChild(b);
+    var s = document.createElement("span"); s.textContent = money(p.prix) + (p.indisponible ? " · épuisé" : "") + " · " + (p.images || []).length + " photo(s)"; t.appendChild(s);
+    row.appendChild(t);
+    var e = document.createElement("button"); e.type = "button"; e.className = "small"; e.textContent = "Modifier"; e.onclick = function(){ openForm(i); }; row.appendChild(e);
+    var d = document.createElement("button"); d.type = "button"; d.className = "small red"; d.textContent = "Supprimer";
+    d.onclick = function(){ if (confirm("Supprimer « " + p.nom + " » ?")) { data.produits.splice(i,1); renderListe(); markDirty(); } };
+    row.appendChild(d);
+    box.appendChild(row);
+  });
+}
+
+function buildSizeBoxes(){
+  var c = $("f_tailles"); c.textContent = "";
+  SIZES.forEach(function(sz){
+    var l = document.createElement("label"); var i = document.createElement("input"); i.type = "checkbox"; i.value = sz;
+    l.appendChild(i); l.appendChild(document.createTextNode(sz)); c.appendChild(l);
+  });
+}
+
+function openForm(i){
+  curIsNew = (i == null);
+  cur = curIsNew ? {id:"", marque:"", nom:"", description:"", caracteristiques:[], prix:"", prixBarre:null, tailles:["S","M","L","XL","XXL"], couleurs:[], livraison:"", indisponible:false, images:[]}
+                 : JSON.parse(JSON.stringify(data.produits[i]));
+  cur._index = i;
+  $("formTitre").textContent = curIsNew ? "Nouvel article" : "Modifier l'article";
+  $("f_nom").value = cur.nom; $("f_marque").value = cur.marque || ""; $("f_couleurs").value = (cur.couleurs || []).join(", ");
+  $("f_desc").value = cur.description || ""; $("f_feat").value = (cur.caracteristiques || []).join("\n");
+  $("f_prix").value = cur.prix; $("f_barre").value = cur.prixBarre || "";
+  $("f_livraison").value = cur.livraison || ""; $("f_indispo").checked = !!cur.indisponible;
+  var boxes = $("f_tailles").querySelectorAll("input"); var others = [];
+  (cur.tailles || []).forEach(function(t){ if (SIZES.indexOf(t) < 0) others.push(t); });
+  boxes.forEach(function(b){ b.checked = (cur.tailles || []).indexOf(b.value) >= 0; });
+  $("f_tailles2").value = others.join(", ");
+  $("f_files").value = ""; say("formMsg","");
+  renderPhotos();
+  $("boxForm").hidden = false; $("boxForm").scrollIntoView({behavior:"smooth"});
+}
+function closeForm(){ cur = null; $("boxForm").hidden = true; }
+
+function colorsNow(){ return $("f_couleurs").value.split(",").map(function(s){ return s.trim(); }).filter(Boolean); }
+
+function renderPhotos(){
+  var box = $("photos"); box.textContent = "";
+  var cols = colorsNow();
+  cur.images.forEach(function(im, i){
+    var d = document.createElement("div"); d.className = "ph";
+    var pic = document.createElement("img"); pic.alt = "Photo " + (i+1); pic.src = srcOf(im); d.appendChild(pic);
+    var sel = document.createElement("select"); sel.setAttribute("aria-label","Couleur de la photo " + (i+1));
+    var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Toutes couleurs"; sel.appendChild(o0);
+    cols.forEach(function(c){ var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o); });
+    sel.value = cols.indexOf(im.couleur) >= 0 ? im.couleur : ""; im.couleur = sel.value;
+    sel.onchange = function(){ im.couleur = sel.value; };
+    d.appendChild(sel);
+    var a = document.createElement("div"); a.className = "acts";
+    var first = document.createElement("button"); first.type = "button"; first.textContent = i === 0 ? "Principale" : "1re"; first.disabled = i === 0;
+    first.onclick = function(){ cur.images.unshift(cur.images.splice(i,1)[0]); renderPhotos(); };
+    var del = document.createElement("button"); del.type = "button"; del.className = "red"; del.textContent = "Retirer";
+    del.onclick = function(){ cur.images.splice(i,1); renderPhotos(); };
+    a.appendChild(first); a.appendChild(del); d.appendChild(a); box.appendChild(d);
+  });
+}
+
+function resize(file){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      var max = 900, r = Math.min(1, max / Math.max(img.width, img.height));
+      var c = document.createElement("canvas"); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(function(b){ URL.revokeObjectURL(url); b ? resolve(b) : reject(); }, "image/jpeg", 0.82);
+    };
+    img.onerror = function(){ reject(); }; img.src = url;
+  });
+}
+
+$("f_files").addEventListener("change", async function(){
+  if (!cur) return;
+  var files = Array.from(this.files); if (!files.length) return;
+  if (!cur.id) cur.id = slug($("f_nom").value || "article") + Math.random().toString(36).slice(2,6);
+  say("formMsg","Préparation des photos…");
+  for (var f of files) {
+    try {
+      var blob = await resize(f);
+      var path = "images/" + cur.id + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2,5) + ".jpg";
+      newFiles[path] = blob; cur.images.push({src:path, couleur:""});
+    } catch (e) { say("formMsg","Une photo n'a pas pu être lue : " + f.name, "err"); }
+  }
+  this.value = ""; renderPhotos(); say("formMsg", files.length + " photo(s) ajoutée(s).", "ok");
+});
+$("f_couleurs").addEventListener("input", function(){ if (cur) renderPhotos(); });
+
+$("btnSave").onclick = function(){
+  var nom = $("f_nom").value.trim(), prix = parseFloat($("f_prix").value);
+  if (!nom) return say("formMsg","Le nom de l'article est obligatoire.","err");
+  if (!(prix > 0)) return say("formMsg","Indique un prix de vente supérieur à 0.","err");
+  if (!cur.images.length) return say("formMsg","Ajoute au moins une photo.","err");
+  var tailles = Array.from($("f_tailles").querySelectorAll("input:checked")).map(function(i){ return i.value; });
+  $("f_tailles2").value.split(",").forEach(function(t){ t = t.trim().replace(/[^A-Za-z0-9-]/g,""); if (t && tailles.indexOf(t) < 0) tailles.push(t); });
+  if (!cur.id) cur.id = slug(nom) + Math.random().toString(36).slice(2,6);
+  var p = {
+    id: cur.id, marque: $("f_marque").value.trim(), nom: nom, description: $("f_desc").value.trim(),
+    caracteristiques: $("f_feat").value.split("\n").map(function(s){ return s.trim(); }).filter(Boolean),
+    prix: prix, prixBarre: $("f_barre").value ? parseFloat($("f_barre").value) : null,
+    tailles: tailles, couleurs: colorsNow(), livraison: $("f_livraison").value.trim(),
+    indisponible: $("f_indispo").checked, images: cur.images
+  };
+  if (curIsNew) data.produits.unshift(p); else data.produits[cur._index] = p;
+  closeForm(); renderListe(); markDirty();
+  say("zipMsg","Article enregistré. Télécharge le site pour le publier.","ok");
+};
+$("btnCancel").onclick = closeForm;
+$("btnNew").onclick = function(){ openForm(null); };
+
+function markDirty(){ $("btnZip").textContent = "Télécharger le site mis à jour ●"; }
+
+$("btnZip").onclick = async function(){
+  if (typeof JSZip === "undefined") return say("zipMsg","Outil de compression indisponible (connexion ?). Réessaie.","err");
+  readBoutique();
+  if (!data.boutique.telegram_bot) { if (!confirm("Le nom du bot Telegram est vide : les boutons « Commander » ne marcheront pas. Continuer ?")) return; }
+  say("zipMsg","Préparation du site…");
+  try {
+    var zip = new JSZip();
+    zip.file("produits.json", JSON.stringify(data, null, 2));
+    var pages = ["index.html","admin.html","manifest.webmanifest","sw.js","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/apple-touch-icon.png","icons/logo-header.png"];
+    for (var pg of pages) {
+      var r = await fetch(pg, {cache:"no-store"}); if (!r.ok) throw new Error(pg);
+      zip.file(pg, await r.blob());
+    }
+    var seen = {};
+    for (var p of data.produits) for (var im of p.images) {
+      if (seen[im.src]) continue; seen[im.src] = 1;
+      if (newFiles[im.src]) { zip.file(im.src, newFiles[im.src]); }
+      else { var ri = await fetch(im.src, {cache:"no-store"}); if (!ri.ok) throw new Error(im.src); zip.file(im.src, await ri.blob()); }
+    }
+    var out = await zip.generateAsync({type:"blob"});
+    var a = document.createElement("a"); a.href = URL.createObjectURL(out); a.download = "riamoshop-site.zip";
+    document.body.appendChild(a); a.click(); a.remove();
+    say("zipMsg","Fichier téléchargé : dépose-le sur Cloudflare Pages.","ok");
+  } catch (e) {
+    say("zipMsg","Erreur : ouvre cette page depuis ton site en ligne (pas depuis un fichier). Détail : " + e.message,"err");
+  }
+};
+
+buildSizeBoxes();
+fetch("produits.json", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
+  data = d; if (!data.boutique) data.boutique = {livraison:{}}; loadBoutique(); renderListe();
+}).catch(function(){
+  say("zipMsg","Impossible de charger produits.json : ouvre cette page depuis ton site en ligne.","err"); loadBoutique(); renderListe();
+});
+</script>
+</body>
+</html>

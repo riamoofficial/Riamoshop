@@ -1,0 +1,147 @@
+{
+  "boutique": {
+    "telegram_bot": "NOM_DE_TON_BOT",
+    "livraison": {
+      "delai": "5 à 7 jours après confirmation",
+      "prix": "",
+      "offerteDes": null,
+      "mode": ""
+    },
+    "retours": "14 jours"
+  },
+  "produits": [
+    {
+      "id": "parkasherpa",
+      "marque": "Kymaxx",
+      "nom": "Parka longue à capuche doublée sherpa",
+      "description": "Une parka mi-longue chaude et élégante pour tout l'hiver.",
+      "caracteristiques": ["Capuche et doublure effet laine sherpa", "Zip à liseré orange et blanc", "Poches zippées, poche zippée au dos"],
+      "prix": 59,
+      "prixBarre": null,
+      "tailles": ["S", "M", "L", "XL", "XXL"],
+      "couleurs": ["Noir", "Bleu marine"],
+      "livraison": "",
+      "indisponible": false,
+      "images": [
+        {"src": "images/parka-noir-face.jpg", "couleur": "Noir"},
+        {"src": "images/parka-noir-profil.jpg", "couleur": "Noir"},
+        {"src": "images/parka-marine.jpg", "couleur": "Bleu marine"},
+        {"src": "images/parka-noir-dos.jpg", "couleur": "Noir"},
+        {"src": "images/parka-interieur.jpg", "couleur": ""}
+      ]
+    },
+    {
+      "id": "doudounesherpa",
+      "marque": "Kymaxx",
+      "nom": "Doudoune courte à capuche doublée sherpa",
+      "description": "La doudoune du quotidien : légère, chaude et facile à porter.",
+      "caracteristiques": ["Capuche et doublure effet laine sherpa", "Zip à liseré orange et blanc", "Poches latérales, bas élastiqué"],
+      "prix": 49,
+      "prixBarre": null,
+      "tailles": ["S", "M", "L", "XL", "XXL"],
+      "couleurs": ["Noir"],
+      "livraison": "",
+      "indisponible": false,
+      "images": [
+        {"src": "images/doudoune-face.jpg", "couleur": "Noir"},
+        {"src": "images/doudoune-profil.jpg", "couleur": "Noir"},
+        {"src": "images/doudoune-interieur.jpg", "couleur": ""}
+      ]
+    },
+    {
+      "id": "parkamatelassee",
+      "marque": "",
+      "nom": "Parka matelassée longue à capuche",
+      "description": "Longue, chaude et sobre : la parka qui protège du froid avec une coupe propre.",
+      "caracteristiques": ["Matelassage horizontal, capuche zippée ajustable", "Fermeture zip cachée par boutons-pression", "Poches avec patte, poignets élastiqués"],
+      "prix": 69,
+      "prixBarre": null,
+      "tailles": ["S", "M", "L", "XL", "XXL"],
+      "couleurs": ["Noir", "Bleu marine"],
+      "livraison": "",
+      "indisponible": false,
+      "images": [
+        {"src": "images/long-noir-face.jpg", "couleur": "Noir"},
+        {"src": "images/long-marine-face.jpg", "couleur": "Bleu marine"},
+        {"src": "images/long-noir-dos.jpg", "couleur": "Noir"},
+        {"src": "images/long-marine-dos.jpg", "couleur": "Bleu marine"},
+        {"src": "images/long-capuche.jpg", "couleur": ""},
+        {"src": "images/long-manche.jpg", "couleur": ""}
+      ]
+    },
+    {
+      "id": "doudounelegere",
+      "marque": "",
+      "nom": "Doudoune légère à capuche",
+      "description": "Légère et chaude, à porter seule ou en couche sous un manteau.",
+      "caracteristiques": ["Matelassage fin, capuche intégrée", "Zip intégral, poches latérales", "Bas et poignets élastiqués"],
+      "prix": 39,
+      "prixBarre": null,
+      "tailles": ["S", "M", "L", "XL", "XXL"],
+      "couleurs": ["Noir", "Bleu marine"],
+      "livraison": "",
+      "indisponible": false,
+      "images": [
+        {"src": "images/legere-noir-face.jpg", "couleur": "Noir"},
+        {"src": "images/legere-noir-ouverte.jpg", "couleur": "Noir"},
+        {"src": "images/legere-noir-profil.jpg", "couleur": "Noir"},
+        {"src": "images/legere-marine-face.jpg", "couleur": "Bleu marine"},
+        {"src": "images/legere-marine-profil.jpg", "couleur": "Bleu marine"},
+        {"src": "images/legere-marine-ouverte.jpg", "couleur": "Bleu marine"}
+      ]
+    },
+    {
+      "id": "vestekaki",
+      "marque": "",
+      "nom": "Veste à capuche zippée vert kaki",
+      "description": "Une veste technique au style urbain, parfaite pour les journées fraîches.",
+      "caracteristiques": ["Capuche réglable, finition mate", "Poches zippées et poche zippée sur la manche", "Bords-côtes aux poignets et en bas"],
+      "prix": 59,
+      "prixBarre": null,
+      "tailles": ["S", "M", "L", "XL", "XXL"],
+      "couleurs": ["Vert kaki"],
+      "livraison": "",
+      "indisponible": false,
+      "images": [
+        {"src": "images/softshell-vert.jpg", "couleur": "Vert kaki"}
+      ]
+    },
+    {
+      "id": "blousoncuir",
+      "marque": "",
+      "nom": "Blouson aspect cuir grainé",
+      "description": "Un blouson à col chemise au style intemporel, qui se porte avec tout.",
+      "caracteristiques": ["Aspect cuir grainé, col chemise", "Zip intégral, poches latérales zippées", "Bords-côtes aux poignets et en bas"],
+      "prix": 89,
+      "prixBarre": null,
+      "tailles": ["S", "M", "L", "XL", "XXL"],
+      "couleurs": ["Noir", "Marron"],
+      "livraison": "",
+      "indisponible": false,
+      "images": [
+        {"src": "images/cuir-noir-face.jpg", "couleur": "Noir"},
+        {"src": "images/cuir-noir-dos.jpg", "couleur": "Noir"},
+        {"src": "images/cuir-marron-face.jpg", "couleur": "Marron"},
+        {"src": "images/cuir-marron-dos.jpg", "couleur": "Marron"}
+      ]
+    },
+    {
+      "id": "doudounecuir",
+      "marque": "",
+      "nom": "Doudoune à capuche aspect cuir",
+      "description": "Une doudoune volumineuse à l'allure streetwear, chaude et facile à assortir.",
+      "caracteristiques": ["Aspect cuir brillant, capuche intégrée", "Zip intégral, grandes poches", "Matelassage épais"],
+      "prix": 79,
+      "prixBarre": null,
+      "tailles": ["S", "M", "L", "XL", "XXL"],
+      "couleurs": ["Noir"],
+      "livraison": "",
+      "indisponible": false,
+      "images": [
+        {"src": "images/simili-face.jpg", "couleur": "Noir"},
+        {"src": "images/simili-profil.jpg", "couleur": "Noir"},
+        {"src": "images/simili-dos.jpg", "couleur": "Noir"}
+      ]
+    }
+  ]
+}
