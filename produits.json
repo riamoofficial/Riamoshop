@@ -11,6 +11,110 @@
   },
   "produits": [
     {
+      "id": "ensemblenoir",
+      "marque": "",
+      "nom": "Ensemble survêtement noir – veste à capuche matelassée + jogging",
+      "description": "L’ensemble sport chic qui se porte du matin au soir. Devant matelassé, manches souples, jogging assorti : un total look noir net et confortable.",
+      "caracteristiques": [
+        "Capuche à cordon de serrage",
+        "Bandes réfléchissantes aux épaules",
+        "Poche zippée sur la manche et poches zippées",
+        "Bord-côtes aux poignets, à la taille et aux chevilles"
+      ],
+      "prix": 69.9,
+      "prixBarre": null,
+      "tailles": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "couleurs": [
+        "Noir"
+      ],
+      "livraison": "",
+      "indisponible": false,
+      "images": [
+        {
+          "src": "images/ensemble-noir-1.jpg",
+          "couleur": "Noir"
+        },
+        {
+          "src": "images/ensemble-noir-2.jpg",
+          "couleur": "Noir"
+        }
+      ]
+    },
+    {
+      "id": "ensemblegris",
+      "marque": "",
+      "nom": "Ensemble survêtement gris chiné – veste matelassée noire + jogging",
+      "description": "Un ensemble bicolore au style sportswear : manches et capuche gris chiné, panneau matelassé noir, jogging assorti avec inserts noirs.",
+      "caracteristiques": [
+        "Panneau avant matelassé noir",
+        "Capuche à cordon de serrage",
+        "Poche zippée sur la manche",
+        "Jogging à cordon avec poches zippées"
+      ],
+      "prix": 69.9,
+      "prixBarre": null,
+      "tailles": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "couleurs": [
+        "Gris chiné"
+      ],
+      "livraison": "",
+      "indisponible": false,
+      "images": [
+        {
+          "src": "images/ensemble-gris-noir.jpg",
+          "couleur": "Gris chiné"
+        }
+      ]
+    },
+    {
+      "id": "ensemblecargo",
+      "marque": "",
+      "nom": "Ensemble sweat à capuche + jogging cargo gris chiné",
+      "description": "Le basique streetwear du quotidien : sweat à capuche avec poche kangourou et jogging cargo assorti. Simple, confortable, facile à porter.",
+      "caracteristiques": [
+        "Sweat à capuche avec cordons contrastés",
+        "Poche kangourou",
+        "Jogging cargo avec poches latérales",
+        "Bord-côtes aux poignets et aux chevilles"
+      ],
+      "prix": 49.9,
+      "prixBarre": null,
+      "tailles": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "couleurs": [
+        "Gris chiné"
+      ],
+      "livraison": "",
+      "indisponible": false,
+      "images": [
+        {
+          "src": "images/ensemble-cargo-1.jpg",
+          "couleur": "Gris chiné"
+        },
+        {
+          "src": "images/ensemble-cargo-2.jpg",
+          "couleur": "Gris chiné"
+        }
+      ]
+    },
+    {
       "id": "parkalonguenoireburtonta318",
       "marque": "",
       "nom": "Parka longue noire Burton – Taille S – Neuf avec étiquette",

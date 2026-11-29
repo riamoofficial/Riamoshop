@@ -164,20 +164,43 @@ def finaliser(chat, m):
     texte(chat, "✅ Merci ! Ta commande est bien reçue, on te recontacte très vite pour la confirmation.")
 
 
-def publier(chat):
+PUB = "publie.json"  # mémoire des annonces déjà publiées dans le canal
+
+
+def deja_publies():
+    try:
+        with open(PUB, encoding="utf-8") as f:
+            return set(json.load(f))
+    except Exception:
+        return set()
+
+
+def noter_publies(ids):
+    with open(PUB, "w", encoding="utf-8") as f:
+        json.dump(sorted(ids), f)
+
+
+def publier(chat, tout=False):
     if str(chat) != ADMIN:
         return texte(chat, "Commande réservée au propriétaire de la boutique.")
     if not CHANNEL:
         return texte(chat, "CHANNEL manquant dans .env (ex: CHANNEL=@riamoshop)")
+    faits = set() if tout else deja_publies()
     n = 0
     for p in produits():
-        if p.get("indisponible"):
+        if p.get("indisponible") or p["id"] in faits:
             continue
         markup = kb([[{"text": "🛒 Commander", "url": "https://t.me/%s?start=%s" % (BOT_NAME, p["id"])}]])
-        envoyer_photo(CHANNEL, p, legende(p), markup)
-        n += 1
+        r = envoyer_photo(CHANNEL, p, legende(p), markup)
+        if r.get("ok"):
+            faits.add(p["id"])
+            noter_publies(faits)
+            n += 1
         time.sleep(1)
-    texte(chat, "✅ %d annonces publiées dans %s" % (n, CHANNEL))
+    if n:
+        texte(chat, "✅ %d annonce(s) publiée(s) dans %s" % (n, CHANNEL))
+    else:
+        texte(chat, "Rien de nouveau à publier.")
 
 
 def traiter(u):
@@ -212,6 +235,8 @@ def traiter(u):
         texte(chat, "Ton identifiant : %s" % chat)
     elif txt == "/publier":
         publier(chat)
+    elif txt == "/publiertout":
+        publier(chat, True)
     elif chat in ETAT:
         finaliser(chat, m)
     else:
