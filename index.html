@@ -1,279 +1,188 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RIAMO Shop | Mode homme à prix malin</title>
-<meta name="description" content="RIAMO Shop : parkas, doudounes, vestes et blousons homme à prix malin. Commande en 2 clics, disponibilité confirmée sous 24h.">
-<meta name="theme-color" content="#101415">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="RIAMO Shop">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RIAMO SHOP – Mode homme</title>
 <style>
-:root{--bg:#0b0b0b;--card:#151515;--line:#2a2a2a;--gold:#d4af37;--text:#f4efe3;--muted:#9a9484}
+:root{--bg:#f4f9f9;--card:#fff;--text:#0f1f21;--muted:#5d7275;--line:#d3e3e4;--gold:#007782;--on-gold:#fff;--hero:linear-gradient(180deg,#d6ecee,#9fcdd2);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#061416;--card:#0d2326;--text:#eaf4f4;--muted:#8fa9ab;--line:#1c3a3e;--gold:#22a6b3;--on-gold:#031516;--hero:linear-gradient(180deg,#0e2a2e,#061416);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#061416;--card:#0d2326;--text:#eaf4f4;--muted:#8fa9ab;--line:#1c3a3e;--gold:#22a6b3;--on-gold:#031516;--hero:linear-gradient(180deg,#0e2a2e,#061416);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Montserrat',system-ui,sans-serif;line-height:1.55}
-a{color:var(--gold)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-header{padding:48px 0 32px;text-align:center;border-bottom:1px solid var(--line)}
-.brand{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:56px;letter-spacing:.12em;margin:0;line-height:1}
-.logo{display:block;margin:0 auto;max-width:260px;width:70%;height:auto}
-.brand span{display:block;font-family:'Montserrat',sans-serif;font-weight:600;font-size:14px;letter-spacing:.9em;color:var(--gold);margin-top:10px;padding-left:.9em}
-.tag{color:var(--muted);letter-spacing:.2em;font-size:12px;margin:18px 0 0;text-transform:uppercase}
-.hero{padding:40px 0 8px;text-align:center}
-.hero h1{font-family:'Cormorant Garamond',serif;font-size:34px;margin:0 0 8px}
-.hero p{color:var(--muted);margin:0 auto;max-width:560px}
-.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:24px 0 8px;padding:0;list-style:none}
-.badges li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px}
-h2{font-family:'Cormorant Garamond',serif;font-size:30px;margin:48px 0 20px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.mainwrap{position:relative}
-.main{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;display:block;background:#e9ebea}
-.sold{position:absolute;top:12px;left:12px;background:#0b0b0b;color:var(--text);border:1px solid var(--gold);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}
-.thumbs{display:flex;gap:8px;padding:10px 12px 0;overflow-x:auto}
-.thumbs button{flex:0 0 auto;width:64px;height:80px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#e9ebea;cursor:pointer}
-.thumbs button.on{border-color:var(--gold)}
-.thumbs img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.body{padding:18px;display:flex;flex-direction:column;gap:10px;flex-grow:1}
-.brandline{color:var(--gold);font-size:12px;letter-spacing:.25em;text-transform:uppercase;margin:0}
-.card h3{margin:0;font-size:19px}
-.desc{margin:0;color:var(--muted);font-size:14px}
-.feat{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
-.price{display:flex;align-items:baseline;gap:10px}
-.price strong{font-size:30px;color:var(--gold)}
-.price s{color:var(--muted)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.row.one{grid-template-columns:1fr}
-label{font-size:13px;color:var(--muted);display:block}
-select{width:100%;margin-top:4px;padding:12px;border-radius:8px;border:1px solid var(--line);background:#0b0b0b;color:var(--text);font-size:16px;font-family:inherit}
-.btn{display:block;text-align:center;text-decoration:none;font-weight:600;padding:14px;border-radius:10px;font-size:15px}
-.btn.gold{background:var(--gold);color:#0b0b0b}
-.btn.off{background:#2a2a2a;color:var(--muted);pointer-events:none}
-.note{font-size:12px;color:var(--muted);margin:0}
-.livr{font-size:13px;color:var(--text);margin:0}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.step{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card)}
-.step b{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:30px;display:block}
-details{border-bottom:1px solid var(--line);padding:14px 0}
-summary{cursor:pointer;font-weight:600}
-details p{color:var(--muted);margin:10px 0 0}
-.cta{text-align:center;margin:48px 0 0;padding:32px 16px;border:1px solid var(--gold);border-radius:14px}
-footer{margin-top:56px;padding:32px 0 96px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center}
-footer p{margin:6px 0}
-.install{display:none;margin:20px auto 0;max-width:420px;border:1px solid var(--gold);border-radius:12px;padding:14px 16px;text-align:center;font-size:14px}
-.install button{font:inherit;font-weight:600;margin-top:8px;padding:10px 18px;border-radius:10px;border:0;background:var(--gold);color:#0b0b0b;cursor:pointer;min-height:44px}
-.wa{position:fixed;right:16px;bottom:16px;background:#2aabee;color:#0b0b0b;text-decoration:none;font-weight:600;padding:14px 18px;border-radius:999px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+h1,h2,.logo{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.06em}
+.bar{background:var(--gold);color:var(--on-gold);text-align:center;font-size:13px;padding:8px;font-weight:600}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+header button{background:none;border:0;color:var(--text);font-size:22px;padding:6px 8px;cursor:pointer;position:relative}
+.logo{font-size:20px;color:var(--gold);text-align:center}
+.logo small{display:block;font-size:9px;letter-spacing:.35em;color:var(--muted)}
+.badge{position:absolute;top:-2px;right:-2px;background:var(--gold);color:var(--on-gold);font-size:11px;border-radius:50%;min-width:18px;height:18px;line-height:18px;font-family:sans-serif}
+.hero{min-height:70vh;background:var(--hero);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:40px 20px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:34px;margin:0 0 20px}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-weight:600;letter-spacing:.15em;font-size:13px;padding:14px 28px;background:var(--gold);color:var(--on-gold)}
+.btn.line{background:none;border:1px solid var(--gold);color:var(--gold)}
+section{padding:36px 16px}
+h2{text-align:center;font-size:24px;margin:0 0 22px;text-transform:uppercase}
+.sub{text-align:center;color:var(--muted);font-size:14px;margin:-12px 0 20px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.p{flex:0 0 62%;max-width:260px;scroll-snap-align:start}
+#rail{display:grid;grid-template-columns:1fr 1fr;overflow:visible}#rail .p{max-width:none}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.out{position:absolute;left:8px;bottom:8px;background:#000;color:#fff;font-size:11px;padding:4px 8px;letter-spacing:.1em}
+.img{aspect-ratio:3/4;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;position:relative;background-size:cover;background-position:center}
+.add{position:absolute;right:8px;bottom:8px;background:var(--gold);color:var(--on-gold);border:0;width:38px;height:38px;font-size:20px;cursor:pointer}
+.p h3{font-size:14px;font-weight:400;margin:10px 0 2px;text-align:center}
+.pr{text-align:center;font-size:14px}.pr s{color:var(--muted);margin-left:6px}.pr b{color:var(--gold)}
+.sz{text-align:center;font-size:12px;color:var(--muted)}
+.cta{text-align:center;margin-top:22px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{aspect-ratio:3/4;background:var(--card);border:1px solid var(--line);display:flex;align-items:flex-end;padding:14px;text-decoration:none;color:var(--text);font-family:Georgia,serif;letter-spacing:.1em;text-transform:uppercase;font-size:15px}
+.cat:hover{border-color:var(--gold);color:var(--gold)}
+.look{max-width:340px;margin:0 auto;aspect-ratio:3/4;background:var(--card);border:1px solid var(--line);position:relative}
+.dot{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
+.rev{flex:0 0 80%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);padding:16px;font-size:14px}
+.rev b{display:block}.rev i{color:var(--gold);font-style:normal}
+.ship{text-align:center;padding:30px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ship b{letter-spacing:.2em;font-size:12px;color:var(--gold)}
+.news{background:var(--card);padding:30px 20px;text-align:center}
+.news input{width:100%;padding:13px;margin:12px 0;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px}
+footer{padding:30px 16px 110px;display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:14px}
+footer h4{font-size:11px;letter-spacing:.2em;color:var(--gold);margin:0 0 10px}
+footer a{display:block;color:var(--text);text-decoration:none;padding:4px 0}
+.copy{grid-column:1/-1;text-align:center;color:var(--muted);font-size:12px}
+#drawer{position:fixed;inset:0;z-index:20;display:none}
+#drawer.open{display:block}
+#drawer .bg{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+#drawer nav{position:absolute;left:0;top:0;bottom:0;width:78%;max-width:320px;background:var(--bg);padding:calc(16px + env(safe-area-inset-top,0px)) 20px 20px;overflow-y:auto;border-right:1px solid var(--line)}
+#drawer a{display:block;color:var(--text);text-decoration:none;padding:11px 0;font-size:14px}
+#drawer a.m{border-bottom:1px solid var(--line);letter-spacing:.12em;font-size:13px;text-transform:uppercase;margin-top:6px}
+#drawer a.s{padding-left:12px;color:var(--muted)}
+.tg{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--gold);color:var(--on-gold);padding:12px 16px;font-weight:600;font-size:13px;text-decoration:none;border-radius:30px}
+[hidden]{display:none!important}
+.adm{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}.adm .btn{padding:11px 14px;font-size:12px}
+.ad{display:flex;gap:6px;margin-top:6px}.ad button{flex:1;padding:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:12px}
+#form{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);overflow-y:auto}
+.fm{background:var(--bg);margin:5vh auto;max-width:480px;padding:20px;border:1px solid var(--line)}
+.fm label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+.fm input:not([type=checkbox]):not([type=file]),.fm textarea{width:100%;padding:11px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;font-family:inherit}
+#tzs label{display:inline-flex;align-items:center;gap:4px;margin:4px 10px 4px 0;color:var(--text)}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.th{position:relative;width:70px;height:90px}.th img{width:100%;height:100%;object-fit:cover}.th button{position:absolute;top:0;right:0;background:#000;color:#fff;border:0;width:22px;height:22px}
+.fm .row{display:flex;gap:8px;margin-top:18px}.fm .row .btn{flex:1}
 </style>
 </head>
 <body>
+<div class="bar">Livraison offerte dès 100€</div>
 <header>
-<div class="wrap">
-<h1 class="brand"><img class="logo" src="icons/logo-header.png" alt="RIAMO Shop" width="260" height="170"></h1>
-<p class="tag">Mode homme · Parkas · Doudounes · Vestes · Blousons</p>
-<div class="install" id="install">
-<div id="installTxt">Installe l'appli RIAMO Shop sur ton téléphone.</div>
-<button type="button" id="installBtn" hidden>Installer l'appli</button>
-</div>
-</div>
+  <button id="menu" aria-label="Menu">☰</button>
+  <div class="logo">RIAMO<small>SHOP · HOMME</small></div>
+  <div><button id="theme" aria-label="Mode clair/sombre">◐</button><button id="cart" aria-label="Panier">🛒<span class="badge" id="count">0</span></button></div>
 </header>
 
-<main class="wrap">
-<section class="hero">
-<h1>La mode homme à prix malin</h1>
-<p>Les modèles de la saison, choisis chez des marques de Paris. Tu choisis ta taille, on confirme le stock sous 24h.</p>
-<ul class="badges" id="badges">
-<li>Disponibilité confirmée sous 24h</li>
-<li>Paiement sécurisé par lien Revolut</li>
-<li id="badge-livraison">Livraison</li>
-<li id="badge-retours">Retour sous 14 jours</li>
-</ul>
-</section>
+<div class="hero"><h1>NOUVELLE COLLECTION</h1><a class="btn" href="#nouveautes">DÉCOUVRIR</a></div>
 
-<section id="produits">
-<h2>Nouvelle collection hiver</h2>
-<div class="grid" id="catalogue"><p class="note" style="grid-column:1/-1;text-align:center">Chargement du catalogue…</p></div>
-</section>
+<section id="nouveautes"><h2>Nouveautés</h2>
+<div id="adm" class="adm" hidden><button class="btn" id="add">+ AJOUTER UNE ANNONCE</button><button class="btn line" id="exp">EXPORTER produits.json</button><button class="btn line" id="rst">Réinitialiser</button></div>
+<div class="rail" id="rail"></div>
+<div class="cta"><a class="btn" href="#vetements">ACCÉDER</a></div></section>
 
-<section>
-<h2>Comment commander</h2>
-<div class="steps">
-<div class="step"><b>1</b>Choisis ton modèle, ta couleur et ta taille.</div>
-<div class="step"><b>2</b>Clique sur « Commander sur Telegram » et envoie ton adresse. On confirme le stock sous 24h.</div>
-<div class="step"><b>3</b>Tu reçois un lien de paiement Revolut sécurisé dans la conversation, puis on prépare ta commande.</div>
-</div>
-</section>
+<section><h2>Le look du mois</h2><p class="sub">Touchez les points pour découvrir les articles</p>
+<div class="look"><span class="dot" style="top:30%;left:52%"></span><span class="dot" style="top:62%;left:42%"></span><span class="dot" style="top:92%;left:48%"></span></div></section>
 
-<section>
-<h2>Livraison et retours</h2>
-<details open><summary>Livraison</summary><p id="faq-livraison">Délai communiqué à la confirmation de ta commande.</p></details>
-<details><summary>Puis-je retourner un article ?</summary><p id="faq-retours">Oui, tu as 14 jours après réception pour changer d'avis. Le produit doit être neuf, non porté, avec ses étiquettes.</p></details>
-<details><summary>Comment choisir ma taille ?</summary><p>Envoie-nous ta taille habituelle et ta hauteur sur Telegram, on te conseille avant que tu paies.</p></details>
-<details><summary>Comment payer ?</summary><p>Par un lien de paiement Revolut sécurisé que tu reçois dans la conversation Telegram, après confirmation du stock. Tu n'es jamais débité avant.</p></details>
-<details><summary>Que se passe-t-il si mon modèle est épuisé ?</summary><p>On te prévient tout de suite et on te propose un autre coloris ou modèle. Tu n'es jamais débité pour un article indisponible.</p></details>
-</section>
+<section id="vetements"><h2>Vêtements</h2>
+<div class="cats"><a class="cat" href="#">Blazers</a><a class="cat" href="#">Chemises</a><a class="cat" href="#">Vestes</a><a class="cat" href="#">Pantalons</a></div></section>
 
-<section class="cta">
-<h2 style="margin-top:0">Une question avant de commander ?</h2>
-<p style="color:var(--muted)">Écris-nous, on répond vite.</p>
-<a class="btn gold contact" href="#">Nous écrire sur Telegram</a>
-<p class="note" style="margin-top:12px">Ou par e-mail : <a href="mailto:riamoshops@gmail.com">riamoshops@gmail.com</a></p>
-</section>
-</main>
+<section><h2>Avis clients</h2>
+<div class="rail"><div class="rev"><i>★★★★★</i><b>Client RIAMO</b>Exemple d’avis : qualité au rendez-vous, livraison rapide.</div><div class="rev"><i>★★★★★</i><b>Client RIAMO</b>Exemple d’avis : très bon conseil et vêtements élégants.</div></div></section>
+
+<div class="ship"><b>LIVRAISON GRATUITE</b><p>Livraison gratuite dès 100€ d’achat.</p></div>
+
+<div class="news"><h2>Newsletter</h2><p>Inscrivez-vous pour recevoir nos offres exclusives.</p><input type="email" placeholder="Votre e-mail"><button class="btn" style="width:100%">S’ABONNER</button></div>
 
 <footer>
-<div class="wrap">
-<img src="icons/logo-header.png" alt="RIAMO Shop" style="display:block;margin:0 auto 12px;width:120px;height:auto">
-<p><strong>RIAMO Shop</strong> · riamoshops@gmail.com</p>
-<p>[NOM PRÉNOM], entrepreneur individuel · SIRET [NUMÉRO SIRET] · [ADRESSE]</p>
-<p>Droit de rétractation de 14 jours. Conditions générales de vente et mentions légales à ajouter avant la mise en ligne.</p>
-<p>Suis-nous : TikTok @riamo.shop · Instagram @riamoshops · YouTube @Riamoshop · Snapchat @riamoshop</p>
-</div>
+<div><h4>INFORMATIONS</h4><a href="#">CGV</a><a href="#">Mentions légales</a><a href="#">Livraisons – Retours</a></div>
+<div><h4>MENU</h4><a href="#nouveautes">Nouveautés</a><a href="#vetements">Vêtements</a><a href="#">Chaussures</a><a href="#">Déstockage</a><a href="#">Contact</a></div>
+<div class="copy">© RIAMO SHOP · <a href="#" id="admlink" style="display:inline">Admin</a></div>
 </footer>
 
-<a class="wa contact" href="#">Telegram</a>
+<a class="tg" id="tg" href="https://t.me/" target="_blank" rel="noopener">✈ Commander sur Telegram</a>
+
+<div id="form" hidden><div class="fm"><h2>Annonce</h2>
+<label>Photos</label><div id="ph" class="ph"></div><input type="file" id="ff" accept="image/*" multiple>
+<label>Nom</label><input id="fn" type="text">
+<label>Prix (€)</label><input id="fp" type="text" inputmode="decimal">
+<label>Prix barré / ancien prix (promo, optionnel)</label><input id="fb" type="text" inputmode="decimal">
+<label>Tailles disponibles</label><div id="tzs"></div>
+<label>Couleurs (séparées par une virgule)</label><input id="fk" type="text">
+<label>Description</label><textarea id="fd" rows="3"></textarea>
+<label>Points forts (un par ligne)</label><textarea id="fc" rows="4"></textarea>
+<label style="color:var(--text)"><input type="checkbox" id="fs"> Produit épuisé (stock à 0)</label>
+<div class="row"><button class="btn line" id="cancel">ANNULER</button><button class="btn" id="save">ENREGISTRER</button></div></div></div>
+<div id="drawer"><div class="bg" id="bg"></div><nav>
+<a class="m" href="#nouveautes">Nouveautés</a>
+<a class="m" href="#vetements">Vêtements</a>
+<a class="s" href="#">Vestes / Manteaux</a><a class="s" href="#">Costumes</a><a class="s" href="#">Blazers</a><a class="s" href="#">Ensembles</a><a class="s" href="#">Sweats / Pulls</a><a class="s" href="#">Chemises</a><a class="s" href="#">Jeans</a><a class="s" href="#">Pantalons</a><a class="s" href="#">Tshirts / Polos</a><a class="s" href="#">Shorts</a>
+<a class="m" href="#">Chaussures</a><a class="m" href="#">Déstockage</a><a class="m" href="#">Accessoires</a>
+<a class="m" href="#">Carte cadeau</a><a class="m" href="#">Contact</a>
+</nav></div>
 
 <script>
-/* Le catalogue (produits, prix, tailles, photos, livraison) est dans produits.json.
-   Pour le modifier facilement, ouvre admin.html sur ton site. */
-/* Appli installable (PWA) */
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
-(function(){
-  var box = document.getElementById("install"), btn = document.getElementById("installBtn"), txt = document.getElementById("installTxt");
-  var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  if (standalone) return;
-  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  var deferred = null;
-  window.addEventListener("beforeinstallprompt", function(e){
-    e.preventDefault(); deferred = e; box.style.display = "block"; btn.hidden = false;
-  });
-  btn.addEventListener("click", function(){
-    if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function(){ deferred = null; box.style.display = "none"; });
-  });
-  window.addEventListener("appinstalled", function(){ box.style.display = "none"; });
-  if (ios) { txt.textContent = "Pour installer l'appli : appuie sur Partager, puis « Sur l'écran d'accueil »."; box.style.display = "block"; }
-})();
-
-function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-function fmt(n){ n = Number(n); return n.toLocaleString("fr-FR", {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2}) + " €"; }
-function clean(s){ return String(s).replace(/[^A-Za-z0-9-]/g, ""); }
-
-fetch("produits.json", {cache: "no-store"}).then(function(r){ return r.json(); }).then(function(data){
-  var B = data.boutique || {};
-  var L = B.livraison || {};
-  var bot = B.telegram_bot || "";
-  function tg(code){ return "https://t.me/" + bot + (code ? "?start=" + encodeURIComponent(code) : ""); }
-
-  function livraisonTexte(over){
-    if (over) return over;
-    var t = L.delai || "";
-    if (L.prix) t += (t ? " · " : "") + L.prix;
-    if (L.offerteDes) t += (t ? " · " : "") + "offerte dès " + fmt(L.offerteDes);
-    return t;
-  }
-  var gl = livraisonTexte("");
-  document.getElementById("badge-livraison").textContent = gl ? "Livraison : " + gl : "Livraison rapide";
-  document.getElementById("badge-retours").textContent = "Retour sous " + (B.retours || "14 jours");
-  document.getElementById("faq-livraison").textContent = (gl || "Délai communiqué à la confirmation de ta commande.") + (L.mode ? " Mode d'envoi : " + L.mode + "." : "");
-  document.getElementById("faq-retours").textContent = "Oui, tu as " + (B.retours || "14 jours") + " après réception pour changer d'avis. Le produit doit être neuf, non porté, avec ses étiquettes.";
-  document.querySelectorAll(".contact").forEach(function(a){ a.href = tg(""); a.target = "_blank"; a.rel = "noopener"; });
-
-  var grid = document.getElementById("catalogue");
-  grid.textContent = "";
-  var produits = data.produits || [];
-  if (!produits.length) { grid.appendChild(el("p", "note", "Nouvelle collection bientôt disponible.")); }
-
-  produits.forEach(function(p){
-    var images = p.images || [];
-    var couleurs = p.couleurs || [];
-    var tailles = p.tailles || [];
-    var card = el("article", "card");
-
-    var mw = el("div", "mainwrap");
-    var main = el("img", "main");
-    main.src = images.length ? images[0].src : ""; main.alt = p.nom; main.loading = "lazy";
-    mw.appendChild(main);
-    if (p.indisponible) mw.appendChild(el("span", "sold", "Épuisé"));
-    card.appendChild(mw);
-
-    var thumbs = el("div", "thumbs"), btns = [];
-    var color = null;
-    function show(i){
-      main.src = images[i].src;
-      btns.forEach(function(b, j){ b.classList.toggle("on", i === j); });
-    }
-    if (images.length > 1) {
-      images.forEach(function(im, i){
-        var b = el("button"); b.type = "button"; if (i === 0) b.className = "on";
-        b.setAttribute("aria-label", "Photo " + (i + 1) + " de " + p.nom);
-        var t = el("img"); t.src = im.src; t.alt = ""; t.loading = "lazy";
-        b.appendChild(t);
-        b.addEventListener("click", function(){ show(i); if (color && im.couleur && couleurs.indexOf(im.couleur) >= 0) { color.value = im.couleur; refresh(); } });
-        btns.push(b); thumbs.appendChild(b);
-      });
-      card.appendChild(thumbs);
-    }
-
-    var body = el("div", "body");
-    if (p.marque) body.appendChild(el("p", "brandline", p.marque));
-    body.appendChild(el("h3", null, p.nom));
-    if (p.description) body.appendChild(el("p", "desc", p.description));
-    if (p.caracteristiques && p.caracteristiques.length) {
-      var ul = el("ul", "feat");
-      p.caracteristiques.forEach(function(f){ ul.appendChild(el("li", null, f)); });
-      body.appendChild(ul);
-    }
-    if (couleurs.length) body.appendChild(el("p", "note", "Coloris : " + couleurs.join(", ")));
-    if (tailles.length) body.appendChild(el("p", "note", "Tailles : " + tailles.join(", ")));
-
-    var price = el("div", "price");
-    price.appendChild(el("strong", null, fmt(p.prix)));
-    if (p.prixBarre) price.appendChild(el("s", null, fmt(p.prixBarre)));
-    body.appendChild(price);
-
-    var lt = livraisonTexte(p.livraison);
-    if (lt) body.appendChild(el("p", "livr", "Livraison : " + lt));
-
-    var row = el("div", couleurs.length > 1 && tailles.length ? "row" : "row one");
-    if (couleurs.length > 1) {
-      var lc = el("label", null, "Couleur"); color = el("select");
-      couleurs.forEach(function(c){ color.appendChild(el("option", null, c)); });
-      lc.appendChild(color); row.appendChild(lc);
-    }
-    var size = null;
-    if (tailles.length) {
-      var ls = el("label", null, "Taille"); size = el("select");
-      tailles.forEach(function(t){ var o = el("option", null, t); if (t === "L") o.selected = true; size.appendChild(o); });
-      ls.appendChild(size); row.appendChild(ls);
-    }
-    body.appendChild(row);
-
-    var order = el("a", "btn gold", p.indisponible ? "Momentanément épuisé" : "Commander sur Telegram");
-    order.href = "#";
-    if (p.indisponible) { order.className = "btn off"; } else { order.target = "_blank"; order.rel = "noopener"; }
-    body.appendChild(order);
-    body.appendChild(el("p", "note", "Stock confirmé sous 24h. Tu reçois ton lien de paiement Revolut dans la conversation, sans débit avant."));
-    card.appendChild(body);
-    grid.appendChild(card);
-
-    function refresh(){
-      var ci = color ? color.selectedIndex : 0;
-      order.href = tg(p.id + "_" + ci + "_" + (size ? clean(size.value) : "-"));
-    }
-    if (size) size.addEventListener("change", refresh);
-    if (color) color.addEventListener("change", function(){
-      for (var i = 0; i < images.length; i++) { if (images[i].couleur === color.value) { show(i); break; } }
-      refresh();
-    });
-    refresh();
-  });
-}).catch(function(){
-  document.getElementById("catalogue").textContent = "Le catalogue est momentanément indisponible. Écris-nous sur Telegram.";
-});
+// Données d’exemple : seront remplacées par produits.json (géré depuis admin.html)
+// Aperçu seulement : sur ton site, les annonces viennent de produits.json
+var BOUTIQUE={},DATA=[],ADMIN=false,T=["S","M","L","XL","XXL"];
+function P(id,nom,prix,c,im){return{id:id,marque:"",nom:nom,prix:prix,prixBarre:null,tailles:T,couleurs:c,indisponible:false,images:im.map(function(s){return{src:"images/"+s+".jpg",couleur:""}})}}
+var FALLBACK=[P("parkasherpa","Parka longue à capuche doublée sherpa",59,[],[]),P("doudoune","Doudoune",49,["Noir"],["doudoune-face"]),P("parkamatelassee","Parka matelassée longue à capuche",69,["Noir","Bleu marine"],["long-noir-face","long-marine-face"]),P("doudounelegere","Doudoune légère à capuche",39,["Noir","Bleu marine"],["legere-noir-face"]),P("vestekaki","Veste à capuche zippée vert kaki",59,["Vert kaki"],["softshell-vert"]),P("blousoncuir","Blouson aspect cuir grainé",89,["Noir","Marron"],["cuir-noir-face"]),P("doudounecuir","Doudoune à capuche aspect cuir",79,["Noir"],["simili-face"])];
+function load(base){var s=null;try{s=JSON.parse(localStorage.getItem("riamo-prods"))}catch(e){}DATA=(s&&s.length)?s:base;DATA.forEach(function(p){p.marque=""});render(DATA)}
+var cart=[],PRODUITS=[],eur=function(n){return Number(n).toFixed(2).replace(".",",").replace(",00","")+"€"};
+function render(list){
+ PRODUITS=list;var rail=document.getElementById("rail");rail.innerHTML="";
+ list.forEach(function(p,i){
+  var d=document.createElement("div");d.className="p";
+  var im=p.images&&p.images[0]?p.images[0].src:"";
+  d.innerHTML='<div class="img">'+(im?'<img alt="" loading="lazy">':'Photo')+(p.indisponible?'<span class="out">ÉPUISÉ</span>':'<button class="add" data-i="'+i+'" aria-label="Ajouter">+</button>')+'</div><h3></h3><div class="pr"></div><div class="sz"></div>';
+  var img=d.querySelector("img");if(img){img.src=im;img.onerror=function(){img.remove()}}
+  d.querySelector("h3").textContent=p.nom;if(ADMIN){var a=document.createElement("div");a.className="ad";a.innerHTML='<button data-e="'+i+'">Modifier</button><button data-x="'+i+'">Supprimer</button>';d.appendChild(a)}
+  d.querySelector(".pr").innerHTML=p.prixBarre?'<b>'+eur(p.prix)+'</b><s>'+eur(p.prixBarre)+'</s>':eur(p.prix);
+  d.querySelector(".sz").textContent=(p.tailles||[]).join(" · ")+((p.couleurs||[]).length?" — "+p.couleurs.join(", "):"");
+  rail.appendChild(d)})}
+function liste(d){if(Array.isArray(d))return d;for(var k in d){if(Array.isArray(d[k]))return d[k]}return null}
+fetch("produits.json").then(function(r){return r.json()}).then(function(d){var b=d&&d.boutique&&d.boutique.telegram_bot;if(b&&b!=="NOM_DE_TON_BOT")document.getElementById("tg").href="https://t.me/"+b.replace("@","");BOUTIQUE=(d&&d.boutique)||{};var l=liste(d);load(l&&l.length?l:FALLBACK)}).catch(function(){load(FALLBACK)});
+document.getElementById("rail").addEventListener("click",function(e){var i=e.target.getAttribute("data-i");if(i===null)return;cart.push(PRODUITS[i]);document.getElementById("count").textContent=cart.length});
+// ===== Espace admin (ajouter / modifier / supprimer) =====
+var EDIT=-1,PH=[];function $(id){return document.getElementById(id)}
+["S","M","L","XL","XXL","3XL","38","40","42","44","46"].forEach(function(t){var l=document.createElement("label");l.innerHTML='<input type="checkbox" class="tz" value="'+t+'">'+t;$("tzs").appendChild(l)});
+function persist(){try{localStorage.setItem("riamo-prods",JSON.stringify(DATA))}catch(e){alert("Mémoire pleine : exportez produits.json, puis retirez des photos.")}render(DATA)}
+$("admlink").onclick=function(e){e.preventDefault();ADMIN=!ADMIN;$("adm").hidden=!ADMIN;render(DATA);if(ADMIN)$("nouveautes").scrollIntoView()};
+function phRender(){var b=$("ph");b.innerHTML="";PH.forEach(function(im,k){var d=document.createElement("div");d.className="th";var m=document.createElement("img");m.src=im.src;d.appendChild(m);var x=document.createElement("button");x.textContent="×";x.onclick=function(){PH.splice(k,1);phRender()};d.appendChild(x);b.appendChild(d)})}
+function openForm(i){EDIT=i;var p=i>=0?DATA[i]:{nom:"",prix:"",tailles:[],couleurs:[],images:[]};
+ $("fn").value=p.nom;$("fp").value=p.prix;$("fb").value=p.prixBarre||"";$("fd").value=p.description||"";$("fc").value=(p.caracteristiques||[]).join("\n");$("fk").value=(p.couleurs||[]).join(", ");$("fs").checked=!!p.indisponible;
+ document.querySelectorAll(".tz").forEach(function(c){c.checked=(p.tailles||[]).indexOf(c.value)>-1});
+ PH=(p.images||[]).slice();phRender();$("form").hidden=false}
+$("ff").onchange=function(e){Array.prototype.forEach.call(e.target.files,function(f){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);PH.push({src:c.toDataURL("image/jpeg",.8),couleur:""});phRender()};im.src=r.result};r.readAsDataURL(f)});e.target.value=""};
+$("save").onclick=function(){var t=[];document.querySelectorAll(".tz:checked").forEach(function(c){t.push(c.value)});
+ var nom=$("fn").value.trim(),prix=parseFloat($("fp").value.replace(",","."));if(!nom||isNaN(prix)){alert("Nom et prix obligatoires.");return}
+ var bar=parseFloat($("fb").value.replace(",","."));
+ var o={id:EDIT>=0?DATA[EDIT].id:nom.toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,24)+Date.now()%1000,marque:"",nom:nom,description:$("fd").value.trim(),caracteristiques:$("fc").value.split("\n").map(function(s){return s.trim()}).filter(Boolean),prix:prix,prixBarre:isNaN(bar)?null:bar,tailles:t,couleurs:$("fk").value.split(",").map(function(s){return s.trim()}).filter(Boolean),livraison:"",indisponible:$("fs").checked,images:PH};
+ if(EDIT>=0)DATA[EDIT]=o;else DATA.unshift(o);$("form").hidden=true;persist()};
+$("rail").addEventListener("click",function(e){var a=e.target.getAttribute("data-e"),x=e.target.getAttribute("data-x");if(a!==null)openForm(+a);if(x!==null&&confirm("Supprimer cette annonce ?")){DATA.splice(+x,1);persist()}});
+$("add").onclick=function(){openForm(-1)};$("cancel").onclick=function(){$("form").hidden=true};
+$("exp").onclick=function(){var b=new Blob([JSON.stringify({boutique:BOUTIQUE,produits:DATA},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="produits.json";a.click()};
+$("rst").onclick=function(){if(confirm("Annuler toutes mes modifications locales ?")){try{localStorage.removeItem("riamo-prods")}catch(e){}location.reload()}};
+document.getElementById("cart").onclick=function(){
+ if(!cart.length){alert("Votre panier est vide.");return}
+ var t=0,l=cart.map(function(p){var x=p.prix;t+=x;return "- "+p.nom+" : "+eur(x)}).join("\n");
+ alert("Panier :\n"+l+"\nTotal : "+eur(t)+"\n\nUtilisez le bouton Telegram pour commander.")};
+var dr=document.getElementById("drawer");
+document.getElementById("menu").onclick=function(){dr.classList.add("open")};
+document.getElementById("bg").onclick=function(){dr.classList.remove("open")};
+dr.addEventListener("click",function(e){if(e.target.tagName==="A")dr.classList.remove("open")});
+var root=document.documentElement;
+try{var s=localStorage.getItem("riamo-theme");if(s)root.setAttribute("data-theme",s)}catch(e){}
+document.getElementById("theme").onclick=function(){
+ var dark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
+ var n=dark?"light":"dark";root.setAttribute("data-theme",n);
+ try{localStorage.setItem("riamo-theme",n)}catch(e){}};
 </script>
 </body>
 </html>
