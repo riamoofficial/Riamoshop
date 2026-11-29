@@ -2,7 +2,7 @@
   "boutique": {
     "telegram_bot": "NOM_DE_TON_BOT",
     "livraison": {
-      "delai": "5 à 7 jours après confirmation",
+      "delai": "48h à 72h après confirmation",
       "prix": "",
       "offerteDes": null,
       "mode": ""
