@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RIAMO SHOP – Mode homme</title>
+<style>
+:root{--bg:#f4f9f9;--card:#fff;--text:#0f1f21;--muted:#5d7275;--line:#d3e3e4;--gold:#007782;--on-gold:#fff;--hero:linear-gradient(180deg,#d6ecee,#9fcdd2);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#061416;--card:#0d2326;--text:#eaf4f4;--muted:#8fa9ab;--line:#1c3a3e;--gold:#22a6b3;--on-gold:#031516;--hero:linear-gradient(180deg,#0e2a2e,#061416);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#061416;--card:#0d2326;--text:#eaf4f4;--muted:#8fa9ab;--line:#1c3a3e;--gold:#22a6b3;--on-gold:#031516;--hero:linear-gradient(180deg,#0e2a2e,#061416);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+h1,h2,.logo{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.06em}
+.bar{background:var(--gold);color:var(--on-gold);text-align:center;font-size:13px;padding:8px;font-weight:600}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+header button{background:none;border:0;color:var(--text);font-size:22px;padding:6px 8px;cursor:pointer;position:relative}
+.logo{font-size:20px;color:var(--gold);text-align:center}
+.logo small{display:block;font-size:9px;letter-spacing:.35em;color:var(--muted)}
+.badge{position:absolute;top:-2px;right:-2px;background:var(--gold);color:var(--on-gold);font-size:11px;border-radius:50%;min-width:18px;height:18px;line-height:18px;font-family:sans-serif}
+.hero{min-height:70vh;background:var(--hero);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:40px 20px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:34px;margin:0 0 20px}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-weight:600;letter-spacing:.15em;font-size:13px;padding:14px 28px;background:var(--gold);color:var(--on-gold)}
+.btn.line{background:none;border:1px solid var(--gold);color:var(--gold)}
+section{padding:36px 16px}
+h2{text-align:center;font-size:24px;margin:0 0 22px;text-transform:uppercase}
+.sub{text-align:center;color:var(--muted);font-size:14px;margin:-12px 0 20px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.p{flex:0 0 62%;max-width:260px;scroll-snap-align:start}
+#rail{display:grid;grid-template-columns:1fr 1fr;overflow:visible}#rail .p{max-width:none}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.out{position:absolute;left:8px;bottom:8px;background:#000;color:#fff;font-size:11px;padding:4px 8px;letter-spacing:.1em}
+.img{aspect-ratio:3/4;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;position:relative;background-size:cover;background-position:center}
+.add{position:absolute;right:8px;bottom:8px;background:var(--gold);color:var(--on-gold);border:0;width:38px;height:38px;font-size:20px;cursor:pointer}
+.p h3{font-size:14px;font-weight:400;margin:10px 0 2px;text-align:center}
+.pr{text-align:center;font-size:14px}.pr s{color:var(--muted);margin-left:6px}.pr b{color:var(--gold)}
+.sz{text-align:center;font-size:12px;color:var(--muted)}
+.cta{text-align:center;margin-top:22px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{aspect-ratio:3/4;background:var(--card);border:1px solid var(--line);display:flex;align-items:flex-end;padding:14px;text-decoration:none;color:var(--text);font-family:Georgia,serif;letter-spacing:.1em;text-transform:uppercase;font-size:15px}
+.cat:hover{border-color:var(--gold);color:var(--gold)}
+.look{max-width:340px;margin:0 auto;aspect-ratio:3/4;background:var(--card);border:1px solid var(--line);position:relative}
+.dot{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
+.rev{flex:0 0 80%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);padding:16px;font-size:14px}
+.rev b{display:block}.rev i{color:var(--gold);font-style:normal}
+.ship{text-align:center;padding:30px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ship b{letter-spacing:.2em;font-size:12px;color:var(--gold)}
+.news{background:var(--card);padding:30px 20px;text-align:center}
+.news input{width:100%;padding:13px;margin:12px 0;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px}
+footer{padding:30px 16px 110px;display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:14px}
+footer h4{font-size:11px;letter-spacing:.2em;color:var(--gold);margin:0 0 10px}
+footer a{display:block;color:var(--text);text-decoration:none;padding:4px 0}
+.copy{grid-column:1/-1;text-align:center;color:var(--muted);font-size:12px}
+#drawer{position:fixed;inset:0;z-index:20;display:none}
+#drawer.open{display:block}
+#drawer .bg{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+#drawer nav{position:absolute;left:0;top:0;bottom:0;width:78%;max-width:320px;background:var(--bg);padding:calc(16px + env(safe-area-inset-top,0px)) 20px 20px;overflow-y:auto;border-right:1px solid var(--line)}
+#drawer a{display:block;color:var(--text);text-decoration:none;padding:11px 0;font-size:14px}
+#drawer a.m{border-bottom:1px solid var(--line);letter-spacing:.12em;font-size:13px;text-transform:uppercase;margin-top:6px}
+#drawer a.s{padding-left:12px;color:var(--muted)}
+.tg{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--gold);color:var(--on-gold);padding:12px 16px;font-weight:600;font-size:13px;text-decoration:none;border-radius:30px}
+[hidden]{display:none!important}
+.adm{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}.adm .btn{padding:11px 14px;font-size:12px}
+.ad{display:flex;gap:6px;margin-top:6px}.ad button{flex:1;padding:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:12px}
+#form{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);overflow-y:auto}
+.fm{background:var(--bg);margin:5vh auto;max-width:480px;padding:20px;border:1px solid var(--line)}
+.fm label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+.fm input:not([type=checkbox]):not([type=file]),.fm textarea{width:100%;padding:11px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;font-family:inherit}
+#tzs label{display:inline-flex;align-items:center;gap:4px;margin:4px 10px 4px 0;color:var(--text)}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.th{position:relative;width:70px;height:90px}.th img{width:100%;height:100%;object-fit:cover}.th button{position:absolute;top:0;right:0;background:#000;color:#fff;border:0;width:22px;height:22px}
+.fm .row{display:flex;gap:8px;margin-top:18px}.fm .row .btn{flex:1}
+</style>
+</head>
+<body>
+<div class="bar">Livraison offerte dès 100€</div>
+<header>
+  <button id="menu" aria-label="Menu">☰</button>
+  <div class="logo">RIAMO<small>SHOP · HOMME</small></div>
+  <div><button id="theme" aria-label="Mode clair/sombre">◐</button><button id="cart" aria-label="Panier">🛒<span class="badge" id="count">0</span></button></div>
+</header>
+
+<div class="hero"><h1>NOUVELLE COLLECTION</h1><a class="btn" href="#nouveautes">DÉCOUVRIR</a></div>
+
+<section id="nouveautes"><h2>Nouveautés</h2>
+<div id="adm" class="adm" hidden><button class="btn" id="add">+ AJOUTER UNE ANNONCE</button><button class="btn line" id="exp">EXPORTER produits.json</button><button class="btn line" id="rst">Réinitialiser</button></div>
+<div class="rail" id="rail"></div>
+<div class="cta"><a class="btn" href="#vetements">ACCÉDER</a></div></section>
+
+<section><h2>Le look du mois</h2><p class="sub">Touchez les points pour découvrir les articles</p>
+<div class="look"><span class="dot" style="top:30%;left:52%"></span><span class="dot" style="top:62%;left:42%"></span><span class="dot" style="top:92%;left:48%"></span></div></section>
+
+<section id="vetements"><h2>Vêtements</h2>
+<div class="cats"><a class="cat" href="#">Blazers</a><a class="cat" href="#">Chemises</a><a class="cat" href="#">Vestes</a><a class="cat" href="#">Pantalons</a></div></section>
+
+<section><h2>Avis clients</h2>
+<div class="rail"><div class="rev"><i>★★★★★</i><b>Client RIAMO</b>Exemple d’avis : qualité au rendez-vous, livraison rapide.</div><div class="rev"><i>★★★★★</i><b>Client RIAMO</b>Exemple d’avis : très bon conseil et vêtements élégants.</div></div></section>
+
+<div class="ship"><b>LIVRAISON GRATUITE</b><p>Livraison gratuite dès 100€ d’achat.</p></div>
+
+<div class="news"><h2>Newsletter</h2><p>Inscrivez-vous pour recevoir nos offres exclusives.</p><input type="email" placeholder="Votre e-mail"><button class="btn" style="width:100%">S’ABONNER</button></div>
+
+<footer>
+<div><h4>INFORMATIONS</h4><a href="#">CGV</a><a href="#">Mentions légales</a><a href="#">Livraisons – Retours</a></div>
+<div><h4>MENU</h4><a href="#nouveautes">Nouveautés</a><a href="#vetements">Vêtements</a><a href="#">Chaussures</a><a href="#">Déstockage</a><a href="#">Contact</a></div>
+<div class="copy">© RIAMO SHOP · <a href="#" id="admlink" style="display:inline">Admin</a></div>
+</footer>
+
+<a class="tg" id="tg" href="https://t.me/" target="_blank" rel="noopener">✈ Commander sur Telegram</a>
+
+<div id="form" hidden><div class="fm"><h2>Annonce</h2>
+<label>Photos</label><div id="ph" class="ph"></div><input type="file" id="ff" accept="image/*" multiple>
+<label>Nom</label><input id="fn" type="text">
+<label>Prix (€)</label><input id="fp" type="text" inputmode="decimal">
+<label>Prix barré / ancien prix (promo, optionnel)</label><input id="fb" type="text" inputmode="decimal">
+<label>Tailles disponibles</label><div id="tzs"></div>
+<label>Couleurs (séparées par une virgule)</label><input id="fk" type="text">
+<label>Description</label><textarea id="fd" rows="3"></textarea>
+<label>Points forts (un par ligne)</label><textarea id="fc" rows="4"></textarea>
+<label style="color:var(--text)"><input type="checkbox" id="fs"> Produit épuisé (stock à 0)</label>
+<div class="row"><button class="btn line" id="cancel">ANNULER</button><button class="btn" id="save">ENREGISTRER</button></div></div></div>
+<div id="drawer"><div class="bg" id="bg"></div><nav>
+<a class="m" href="#nouveautes">Nouveautés</a>
+<a class="m" href="#vetements">Vêtements</a>
+<a class="s" href="#">Vestes / Manteaux</a><a class="s" href="#">Costumes</a><a class="s" href="#">Blazers</a><a class="s" href="#">Ensembles</a><a class="s" href="#">Sweats / Pulls</a><a class="s" href="#">Chemises</a><a class="s" href="#">Jeans</a><a class="s" href="#">Pantalons</a><a class="s" href="#">Tshirts / Polos</a><a class="s" href="#">Shorts</a>
+<a class="m" href="#">Chaussures</a><a class="m" href="#">Déstockage</a><a class="m" href="#">Accessoires</a>
+<a class="m" href="#">Carte cadeau</a><a class="m" href="#">Contact</a>
+</nav></div>
+
+<script>
+// Données d’exemple : seront remplacées par produits.json (géré depuis admin.html)
+// Aperçu seulement : sur ton site, les annonces viennent de produits.json
+var BOUTIQUE={},DATA=[],ADMIN=false,T=["S","M","L","XL","XXL"];
+function P(id,nom,prix,c,im){return{id:id,marque:"",nom:nom,prix:prix,prixBarre:null,tailles:T,couleurs:c,indisponible:false,images:im.map(function(s){return{src:"images/"+s+".jpg",couleur:""}})}}
+var FALLBACK=[P("parkasherpa","Parka longue à capuche doublée sherpa",59,[],[]),P("doudoune","Doudoune",49,["Noir"],["doudoune-face"]),P("parkamatelassee","Parka matelassée longue à capuche",69,["Noir","Bleu marine"],["long-noir-face","long-marine-face"]),P("doudounelegere","Doudoune légère à capuche",39,["Noir","Bleu marine"],["legere-noir-face"]),P("vestekaki","Veste à capuche zippée vert kaki",59,["Vert kaki"],["softshell-vert"]),P("blousoncuir","Blouson aspect cuir grainé",89,["Noir","Marron"],["cuir-noir-face"]),P("doudounecuir","Doudoune à capuche aspect cuir",79,["Noir"],["simili-face"])];
+function load(base){var s=null;try{s=JSON.parse(localStorage.getItem("riamo-prods"))}catch(e){}DATA=(s&&s.length)?s:base;DATA.forEach(function(p){p.marque=""});render(DATA)}
+var cart=[],PRODUITS=[],eur=function(n){return Number(n).toFixed(2).replace(".",",").replace(",00","")+"€"};
+function render(list){
+ PRODUITS=list;var rail=document.getElementById("rail");rail.innerHTML="";
+ list.forEach(function(p,i){
+  var d=document.createElement("div");d.className="p";
+  var im=p.images&&p.images[0]?p.images[0].src:"";
+  d.innerHTML='<div class="img">'+(im?'<img alt="" loading="lazy">':'Photo')+(p.indisponible?'<span class="out">ÉPUISÉ</span>':'<button class="add" data-i="'+i+'" aria-label="Ajouter">+</button>')+'</div><h3></h3><div class="pr"></div><div class="sz"></div>';
+  var img=d.querySelector("img");if(img){img.src=im;img.onerror=function(){img.remove()}}
+  d.querySelector("h3").textContent=p.nom;if(ADMIN){var a=document.createElement("div");a.className="ad";a.innerHTML='<button data-e="'+i+'">Modifier</button><button data-x="'+i+'">Supprimer</button>';d.appendChild(a)}
+  d.querySelector(".pr").innerHTML=p.prixBarre?'<b>'+eur(p.prix)+'</b><s>'+eur(p.prixBarre)+'</s>':eur(p.prix);
+  d.querySelector(".sz").textContent=(p.tailles||[]).join(" · ")+((p.couleurs||[]).length?" — "+p.couleurs.join(", "):"");
+  rail.appendChild(d)})}
+function liste(d){if(Array.isArray(d))return d;for(var k in d){if(Array.isArray(d[k]))return d[k]}return null}
+fetch("produits.json").then(function(r){return r.json()}).then(function(d){var b=d&&d.boutique&&d.boutique.telegram_bot;if(b&&b!=="NOM_DE_TON_BOT")document.getElementById("tg").href="https://t.me/"+b.replace("@","");BOUTIQUE=(d&&d.boutique)||{};var l=liste(d);load(l&&l.length?l:FALLBACK)}).catch(function(){load(FALLBACK)});
+document.getElementById("rail").addEventListener("click",function(e){var i=e.target.getAttribute("data-i");if(i===null)return;cart.push(PRODUITS[i]);document.getElementById("count").textContent=cart.length});
+// ===== Espace admin (ajouter / modifier / supprimer) =====
+var EDIT=-1,PH=[];function $(id){return document.getElementById(id)}
+["S","M","L","XL","XXL","3XL","38","40","42","44","46"].forEach(function(t){var l=document.createElement("label");l.innerHTML='<input type="checkbox" class="tz" value="'+t+'">'+t;$("tzs").appendChild(l)});
+function persist(){try{localStorage.setItem("riamo-prods",JSON.stringify(DATA))}catch(e){alert("Mémoire pleine : exportez produits.json, puis retirez des photos.")}render(DATA)}
+$("admlink").onclick=function(e){e.preventDefault();ADMIN=!ADMIN;$("adm").hidden=!ADMIN;render(DATA);if(ADMIN)$("nouveautes").scrollIntoView()};
+function phRender(){var b=$("ph");b.innerHTML="";PH.forEach(function(im,k){var d=document.createElement("div");d.className="th";var m=document.createElement("img");m.src=im.src;d.appendChild(m);var x=document.createElement("button");x.textContent="×";x.onclick=function(){PH.splice(k,1);phRender()};d.appendChild(x);b.appendChild(d)})}
+function openForm(i){EDIT=i;var p=i>=0?DATA[i]:{nom:"",prix:"",tailles:[],couleurs:[],images:[]};
+ $("fn").value=p.nom;$("fp").value=p.prix;$("fb").value=p.prixBarre||"";$("fd").value=p.description||"";$("fc").value=(p.caracteristiques||[]).join("\n");$("fk").value=(p.couleurs||[]).join(", ");$("fs").checked=!!p.indisponible;
+ document.querySelectorAll(".tz").forEach(function(c){c.checked=(p.tailles||[]).indexOf(c.value)>-1});
+ PH=(p.images||[]).slice();phRender();$("form").hidden=false}
+$("ff").onchange=function(e){Array.prototype.forEach.call(e.target.files,function(f){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);PH.push({src:c.toDataURL("image/jpeg",.8),couleur:""});phRender()};im.src=r.result};r.readAsDataURL(f)});e.target.value=""};
+$("save").onclick=function(){var t=[];document.querySelectorAll(".tz:checked").forEach(function(c){t.push(c.value)});
+ var nom=$("fn").value.trim(),prix=parseFloat($("fp").value.replace(",","."));if(!nom||isNaN(prix)){alert("Nom et prix obligatoires.");return}
+ var bar=parseFloat($("fb").value.replace(",","."));
+ var o={id:EDIT>=0?DATA[EDIT].id:nom.toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,24)+Date.now()%1000,marque:"",nom:nom,description:$("fd").value.trim(),caracteristiques:$("fc").value.split("\n").map(function(s){return s.trim()}).filter(Boolean),prix:prix,prixBarre:isNaN(bar)?null:bar,tailles:t,couleurs:$("fk").value.split(",").map(function(s){return s.trim()}).filter(Boolean),livraison:"",indisponible:$("fs").checked,images:PH};
+ if(EDIT>=0)DATA[EDIT]=o;else DATA.unshift(o);$("form").hidden=true;persist()};
+$("rail").addEventListener("click",function(e){var a=e.target.getAttribute("data-e"),x=e.target.getAttribute("data-x");if(a!==null)openForm(+a);if(x!==null&&confirm("Supprimer cette annonce ?")){DATA.splice(+x,1);persist()}});
+$("add").onclick=function(){openForm(-1)};$("cancel").onclick=function(){$("form").hidden=true};
+$("exp").onclick=function(){var b=new Blob([JSON.stringify({boutique:BOUTIQUE,produits:DATA},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="produits.json";a.click()};
+$("rst").onclick=function(){if(confirm("Annuler toutes mes modifications locales ?")){try{localStorage.removeItem("riamo-prods")}catch(e){}location.reload()}};
+document.getElementById("cart").onclick=function(){
+ if(!cart.length){alert("Votre panier est vide.");return}
+ var t=0,l=cart.map(function(p){var x=p.prix;t+=x;return "- "+p.nom+" : "+eur(x)}).join("\n");
+ alert("Panier :\n"+l+"\nTotal : "+eur(t)+"\n\nUtilisez le bouton Telegram pour commander.")};
+var dr=document.getElementById("drawer");
+document.getElementById("menu").onclick=function(){dr.classList.add("open")};
+document.getElementById("bg").onclick=function(){dr.classList.remove("open")};
+dr.addEventListener("click",function(e){if(e.target.tagName==="A")dr.classList.remove("open")});
+var root=document.documentElement;
+try{var s=localStorage.getItem("riamo-theme");if(s)root.setAttribute("data-theme",s)}catch(e){}
+document.getElementById("theme").onclick=function(){
+ var dark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
+ var n=dark?"light":"dark";root.setAttribute("data-theme",n);
+ try{localStorage.setItem("riamo-theme",n)}catch(e){}};
+</script>
+</body>
+</html>
