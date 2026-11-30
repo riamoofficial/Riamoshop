@@ -11,6 +11,44 @@
   },
   "produits": [
     {
+      "id": "ensembleshanghai",
+      "marque": "",
+      "categorie": "Ensembles",
+      "nom": "Ensemble Shanghai bleu de Chine – veste à boutons chinois + pantalon",
+      "description": "L’ensemble Shanghai dans un bleu de Chine profond : veste à fermeture par boutons chinois et plusieurs poches, avec un pantalon droit assorti. Coupe regular, style épuré et décontracté. Neuf avec étiquette, importé de Chine. Attention : les tailles sont des tailles chinoises (50 à 66).",
+      "caracteristiques": [
+        "Veste à fermeture par boutons chinois",
+        "Plusieurs poches",
+        "Pantalon coupe droite regular",
+        "Taille réglable avec bouton",
+        "Neuf avec étiquette"
+      ],
+      "prix": 30,
+      "prixBarre": null,
+      "tailles": [
+        "50",
+        "52",
+        "54",
+        "56",
+        "58",
+        "60",
+        "62",
+        "64",
+        "66"
+      ],
+      "couleurs": [
+        "Bleu de Chine"
+      ],
+      "livraison": "",
+      "indisponible": false,
+      "images": [
+        {
+          "src": "images/ensemble-shanghai.jpg",
+          "couleur": "Bleu de Chine"
+        }
+      ]
+    },
+    {
       "id": "ensemblezip",
       "marque": "",
       "nom": "Ensemble survêtement noir – veste zippée à capuche + jogging",
