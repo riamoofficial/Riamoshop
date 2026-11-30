@@ -60,6 +60,8 @@ footer a{display:block;color:var(--text);text-decoration:none;padding:4px 0}
 #drawer a.m{border-bottom:1px solid var(--line);letter-spacing:.12em;font-size:13px;text-transform:uppercase;margin-top:6px}
 #drawer a.s{padding-left:12px;color:var(--muted)}
 .tg{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--gold);color:var(--on-gold);padding:12px 16px;font-weight:600;font-size:13px;text-decoration:none;border-radius:30px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;margin-bottom:6px}.chip{flex:none;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:13px;cursor:pointer}.chip.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.catt{grid-column:1/-1;margin:16px 0 2px;font-family:Georgia,serif;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:400;text-align:left}
 [hidden]{display:none!important}
 .adm{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}.adm .btn{padding:11px 14px;font-size:12px}
 .ad{display:flex;gap:6px;margin-top:6px}.ad button{flex:1;padding:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:12px}
@@ -70,6 +72,13 @@ footer a{display:block;color:var(--text);text-decoration:none;padding:4px 0}
 #tzs label{display:inline-flex;align-items:center;gap:4px;margin:4px 10px 4px 0;color:var(--text)}
 .ph{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.th{position:relative;width:70px;height:90px}.th img{width:100%;height:100%;object-fit:cover}.th button{position:absolute;top:0;right:0;background:#000;color:#fff;border:0;width:22px;height:22px}
 .fm .row{display:flex;gap:8px;margin-top:18px}.fm .row .btn{flex:1}
+#det{position:fixed;inset:0;z-index:25;background:var(--bg);overflow-y:auto}
+.dh{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;border-bottom:1px solid var(--line);text-align:right}
+.dh button{background:none;border:0;color:var(--text);font-size:28px;cursor:pointer}
+.dg{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}.dg img{flex:0 0 85%;max-width:420px;scroll-snap-align:start;aspect-ratio:3/4;object-fit:cover;background:var(--card)}
+.db{padding:16px 16px 40px}.db h2{text-align:left;font-size:20px;text-transform:none;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips button{padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}.chips button.on{border-color:var(--gold);color:var(--gold)}
+.db ul{padding-left:18px;color:var(--muted)}.p{cursor:pointer}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#007782"></head>
 <body>
@@ -82,8 +91,9 @@ footer a{display:block;color:var(--text);text-decoration:none;padding:4px 0}
 
 <div class="hero"><h1>NOUVELLE COLLECTION</h1><a class="btn" href="#nouveautes">DÉCOUVRIR</a></div>
 
-<section id="nouveautes"><h2>Nouveautés</h2>
+<section id="nouveautes"><h2 id="titre">Nouveautés</h2>
 <div id="adm" class="adm" hidden><button class="btn" id="add">+ AJOUTER UNE ANNONCE</button><button class="btn line" id="exp">EXPORTER produits.json</button><button class="btn line" id="rst">Réinitialiser</button></div>
+<div class="chips" id="chips"></div>
 <div class="rail" id="rail"></div>
 <div class="cta"><a class="btn" href="#vetements">ACCÉDER</a></div></section>
 
@@ -91,7 +101,7 @@ footer a{display:block;color:var(--text);text-decoration:none;padding:4px 0}
 <div class="look"><span class="dot" style="top:30%;left:52%"></span><span class="dot" style="top:62%;left:42%"></span><span class="dot" style="top:92%;left:48%"></span></div></section>
 
 <section id="vetements"><h2>Vêtements</h2>
-<div class="cats"><a class="cat" href="#">Blazers</a><a class="cat" href="#">Chemises</a><a class="cat" href="#">Vestes</a><a class="cat" href="#">Pantalons</a></div></section>
+<div class="cats"><a class="cat" href="#" data-cat="Vestes / Manteaux">Vestes / Manteaux</a><a class="cat" href="#" data-cat="Ensembles">Ensembles</a><a class="cat" href="#" data-cat="Chemises">Chemises</a><a class="cat" href="#" data-cat="Gilets">Gilets</a><a class="cat" href="#" data-cat="Sweats / Pulls">Sweats / Pulls</a><a class="cat" href="#" data-cat="Tshirts / Polos">Tshirts / Polos</a></div></section>
 
 <section><h2>Avis clients</h2>
 <div class="rail"><div class="rev"><i>★★★★★</i><b>Client RIAMO</b>Exemple d’avis : qualité au rendez-vous, livraison rapide.</div><div class="rev"><i>★★★★★</i><b>Client RIAMO</b>Exemple d’avis : très bon conseil et vêtements élégants.</div></div></section>
@@ -106,11 +116,13 @@ footer a{display:block;color:var(--text);text-decoration:none;padding:4px 0}
 <div class="copy">© RIAMO SHOP · <a href="#" id="admlink" style="display:inline">Admin</a> · <span id="etat"></span></div>
 </footer>
 
-<a class="tg" id="tg" href="https://t.me/" target="_blank" rel="noopener">✈ Commander sur Telegram</a>
+<a class="tg" id="tg" href="https://t.me/riamoshop_bot" target="_blank" rel="noopener">✈ Commander sur Telegram</a>
 
+<div id="det" hidden><div class="dh"><button id="dx" aria-label="Fermer">✕</button></div><div class="dg" id="dg"></div><div class="db"><h2 id="dn"></h2><div class="pr" id="dp" style="text-align:left"></div><div class="chips" id="dc"></div><p class="sz" id="ds" style="text-align:left"></p><p id="dd"></p><ul id="df"></ul><a id="do" class="btn" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:16px">COMMANDER SUR TELEGRAM</a></div></div>
 <div id="form" hidden><div class="fm"><h2>Annonce</h2>
 <label>Photos</label><div id="ph" class="ph"></div><input type="file" id="ff" accept="image/*" multiple>
 <label>Nom</label><input id="fn" type="text">
+<label>Catégorie</label><select id="fcat"></select>
 <label>Prix (€)</label><input id="fp" type="text" inputmode="decimal">
 <label>Prix barré / ancien prix (promo, optionnel)</label><input id="fb" type="text" inputmode="decimal">
 <label>Tailles disponibles</label><div id="tzs"></div>
@@ -120,9 +132,9 @@ footer a{display:block;color:var(--text);text-decoration:none;padding:4px 0}
 <label style="color:var(--text)"><input type="checkbox" id="fs"> Produit épuisé (stock à 0)</label>
 <div class="row"><button class="btn line" id="cancel">ANNULER</button><button class="btn" id="save">ENREGISTRER</button></div></div></div>
 <div id="drawer"><div class="bg" id="bg"></div><nav>
-<a class="m" href="#nouveautes">Nouveautés</a>
+<a class="m" href="#nouveautes" data-cat="">Nouveautés</a>
 <a class="m" href="#vetements">Vêtements</a>
-<a class="s" href="#">Vestes / Manteaux</a><a class="s" href="#">Costumes</a><a class="s" href="#">Blazers</a><a class="s" href="#">Ensembles</a><a class="s" href="#">Sweats / Pulls</a><a class="s" href="#">Chemises</a><a class="s" href="#">Jeans</a><a class="s" href="#">Pantalons</a><a class="s" href="#">Tshirts / Polos</a><a class="s" href="#">Shorts</a>
+<a class="s" href="#" data-cat="Vestes / Manteaux">Vestes / Manteaux</a><a class="s" href="#" data-cat="Ensembles">Ensembles</a><a class="s" href="#" data-cat="Sweats / Pulls">Sweats / Pulls</a><a class="s" href="#" data-cat="Chemises">Chemises</a><a class="s" href="#" data-cat="Gilets">Gilets</a><a class="s" href="#" data-cat="Pantalons">Pantalons</a><a class="s" href="#" data-cat="Tshirts / Polos">Tshirts / Polos</a><a class="s" href="#" data-cat="">Tous les articles</a>
 <a class="m" href="#">Chaussures</a><a class="m" href="#">Déstockage</a><a class="m" href="#">Accessoires</a>
 <a class="m" href="#">Carte cadeau</a><a class="m" href="#">Contact</a>
 </nav></div>
@@ -131,42 +143,59 @@ footer a{display:block;color:var(--text);text-decoration:none;padding:4px 0}
 // Données d’exemple : seront remplacées par produits.json (géré depuis admin.html)
 // Aperçu seulement : sur ton site, les annonces viennent de produits.json
 var BOUTIQUE={},DATA=[],ADMIN=false,T=["S","M","L","XL","XXL"];
+var CATS=["Vestes / Manteaux","Ensembles","Sweats / Pulls","Chemises","Gilets","Pantalons","Tshirts / Polos"],CAT="";
+function devine(n){n=(n||"").toLowerCase();if(/ensemble/.test(n))return"Ensembles";if(/gilet/.test(n))return"Gilets";if(/pull|sweat/.test(n))return"Sweats / Pulls";if(/t-shirt|tshirt|polo/.test(n))return"Tshirts / Polos";if(/chemise/.test(n))return"Chemises";if(/pantalon|jogging|jean/.test(n))return"Pantalons";if(/parka|doudoune|veste|blouson|manteau/.test(n))return"Vestes / Manteaux";return"Autres"}
+function barre(){var el=document.getElementById("chips");el.innerHTML="";var n={};PRODUITS.forEach(function(p){var c=p.categorie||"Autres";n[c]=(n[c]||0)+1});[""].concat(CATS,["Autres"]).forEach(function(c){if(c&&!n[c])return;var b=document.createElement("button");b.className="chip"+(CAT===c?" on":"");b.textContent=(c||"Tout")+" ("+(c?n[c]:PRODUITS.length)+")";b.setAttribute("data-cat",c);el.appendChild(b)});document.getElementById("titre").textContent=CAT||"Nouveautés"}
 function P(id,nom,prix,c,im){return{id:id,marque:"",nom:nom,prix:prix,prixBarre:null,tailles:T,couleurs:c,indisponible:false,images:im.map(function(s){return{src:"images/"+s+".jpg",couleur:""}})}}
 var FALLBACK=[P("parkasherpa","Parka longue à capuche doublée sherpa",59,[],[]),P("doudoune","Doudoune",49,["Noir"],["doudoune-face"]),P("parkamatelassee","Parka matelassée longue à capuche",69,["Noir","Bleu marine"],["long-noir-face","long-marine-face"]),P("doudounelegere","Doudoune légère à capuche",39,["Noir","Bleu marine"],["legere-noir-face"]),P("vestekaki","Veste à capuche zippée vert kaki",59,["Vert kaki"],["softshell-vert"]),P("blousoncuir","Blouson aspect cuir grainé",89,["Noir","Marron"],["cuir-noir-face"]),P("doudounecuir","Doudoune à capuche aspect cuir",79,["Noir"],["simili-face"])];
-function load(base,src){var s=null,loc=/^(localhost|127\.)/.test(location.hostname);try{if(loc)s=JSON.parse(localStorage.getItem("riamo-prods"))}catch(e){}if(s&&s.length){DATA=s;src="mémoire locale"}else DATA=base;DATA.forEach(function(p){p.marque=""});render(DATA);var e=document.getElementById("etat");if(e)e.textContent=DATA.length+" annonces ("+src+")"}
+function load(base,src){var s=null,loc=/^(localhost|127\.)/.test(location.hostname);try{if(loc)s=JSON.parse(localStorage.getItem("riamo-prods"))}catch(e){}if(s&&s.length){DATA=s;src="mémoire locale"}else DATA=base;DATA.forEach(function(p){p.marque="";if(!p.categorie)p.categorie=devine(p.nom)});render(DATA);var e=document.getElementById("etat");if(e)e.textContent=DATA.length+" annonces ("+src+")"}
 var cart=[],PRODUITS=[],eur=function(n){return Number(n).toFixed(2).replace(".",",").replace(",00","")+"€"};
 function render(list){
  PRODUITS=list;var rail=document.getElementById("rail");rail.innerHTML="";
- list.forEach(function(p,i){try{
-  var d=document.createElement("div");d.className="p";
+ CATS.concat(["Autres"]).forEach(function(c){if(CAT&&CAT!==c)return;var any=false;
+ list.forEach(function(p,i){try{if((p.categorie||"Autres")!==c)return;if(!any){any=true;if(!CAT){var h=document.createElement("h3");h.className="catt";h.textContent=c;rail.appendChild(h)}}
+  var d=document.createElement("div");d.className="p";d.setAttribute("data-c",i);
   var im=p.images&&p.images[0]?p.images[0].src:"";
   d.innerHTML='<div class="img">'+(im?'<img alt="" loading="lazy">':'Photo')+(p.indisponible?'<span class="out">ÉPUISÉ</span>':'<button class="add" data-i="'+i+'" aria-label="Ajouter">+</button>')+'</div><h3></h3><div class="pr"></div><div class="sz"></div>';
   var img=d.querySelector("img");if(img){img.src=im;img.onerror=function(){img.remove()}}
   d.querySelector("h3").textContent=p.nom;if(ADMIN){var a=document.createElement("div");a.className="ad";a.innerHTML='<button data-e="'+i+'">Modifier</button><button data-x="'+i+'">Supprimer</button>';d.appendChild(a)}
   d.querySelector(".pr").innerHTML=p.prixBarre?'<b>'+eur(p.prix)+'</b><s>'+eur(p.prixBarre)+'</s>':eur(p.prix);
   d.querySelector(".sz").textContent=(p.tailles||[]).join(" · ")+((p.couleurs||[]).length?" — "+p.couleurs.join(", "):"");
-  rail.appendChild(d)}catch(e){}})}
+  rail.appendChild(d)}catch(e){}});});barre()}
 function liste(d){if(Array.isArray(d))return d;for(var k in d){if(Array.isArray(d[k]))return d[k]}return null}
 fetch("produits.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){var b=d&&d.boutique&&d.boutique.telegram_bot;if(b&&b!=="NOM_DE_TON_BOT")document.getElementById("tg").href="https://t.me/"+b.replace("@","");BOUTIQUE=(d&&d.boutique)||{};var l=liste(d);load(l&&l.length?l:FALLBACK,l&&l.length?"produits.json":"secours")}).catch(function(e){load(FALLBACK,"secours, erreur : "+(e&&e.message))});
 document.getElementById("rail").addEventListener("click",function(e){var i=e.target.getAttribute("data-i");if(i===null)return;cart.push(PRODUITS[i]);document.getElementById("count").textContent=cart.length});
 // ===== Espace admin (ajouter / modifier / supprimer) =====
 var EDIT=-1,PH=[];function $(id){return document.getElementById(id)}
+CATS.concat(["Autres"]).forEach(function(c){var o=document.createElement("option");o.value=o.textContent=c;$("fcat").appendChild(o)});
 ["S","M","L","XL","XXL","3XL","38","40","42","44","46"].forEach(function(t){var l=document.createElement("label");l.innerHTML='<input type="checkbox" class="tz" value="'+t+'">'+t;$("tzs").appendChild(l)});
 function persist(){try{localStorage.setItem("riamo-prods",JSON.stringify(DATA))}catch(e){alert("Mémoire pleine : exportez produits.json, puis retirez des photos.")}render(DATA)}
 $("admlink").onclick=function(e){e.preventDefault();ADMIN=!ADMIN;$("adm").hidden=!ADMIN;render(DATA);if(ADMIN)$("nouveautes").scrollIntoView()};
 function phRender(){var b=$("ph");b.innerHTML="";PH.forEach(function(im,k){var d=document.createElement("div");d.className="th";var m=document.createElement("img");m.src=im.src;d.appendChild(m);var x=document.createElement("button");x.textContent="×";x.onclick=function(){PH.splice(k,1);phRender()};d.appendChild(x);b.appendChild(d)})}
 function openForm(i){EDIT=i;var p=i>=0?DATA[i]:{nom:"",prix:"",tailles:[],couleurs:[],images:[]};
- $("fn").value=p.nom;$("fp").value=p.prix;$("fb").value=p.prixBarre||"";$("fd").value=p.description||"";$("fc").value=(p.caracteristiques||[]).join("\n");$("fk").value=(p.couleurs||[]).join(", ");$("fs").checked=!!p.indisponible;
+ $("fn").value=p.nom;$("fcat").value=p.categorie||CATS[0];$("fp").value=p.prix;$("fb").value=p.prixBarre||"";$("fd").value=p.description||"";$("fc").value=(p.caracteristiques||[]).join("\n");$("fk").value=(p.couleurs||[]).join(", ");$("fs").checked=!!p.indisponible;
  document.querySelectorAll(".tz").forEach(function(c){c.checked=(p.tailles||[]).indexOf(c.value)>-1});
  PH=(p.images||[]).slice();phRender();$("form").hidden=false}
 $("ff").onchange=function(e){Array.prototype.forEach.call(e.target.files,function(f){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);PH.push({src:c.toDataURL("image/jpeg",.8),couleur:""});phRender()};im.src=r.result};r.readAsDataURL(f)});e.target.value=""};
 $("save").onclick=function(){var t=[];document.querySelectorAll(".tz:checked").forEach(function(c){t.push(c.value)});
  var nom=$("fn").value.trim(),prix=parseFloat($("fp").value.replace(",","."));if(!nom||isNaN(prix)){alert("Nom et prix obligatoires.");return}
  var bar=parseFloat($("fb").value.replace(",","."));
- var o={id:EDIT>=0?DATA[EDIT].id:nom.toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,24)+Date.now()%1000,marque:"",nom:nom,description:$("fd").value.trim(),caracteristiques:$("fc").value.split("\n").map(function(s){return s.trim()}).filter(Boolean),prix:prix,prixBarre:isNaN(bar)?null:bar,tailles:t,couleurs:$("fk").value.split(",").map(function(s){return s.trim()}).filter(Boolean),livraison:"",indisponible:$("fs").checked,images:PH};
+ var o={id:EDIT>=0?DATA[EDIT].id:nom.toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,24)+Date.now()%1000,marque:"",categorie:$("fcat").value,nom:nom,description:$("fd").value.trim(),caracteristiques:$("fc").value.split("\n").map(function(s){return s.trim()}).filter(Boolean),prix:prix,prixBarre:isNaN(bar)?null:bar,tailles:t,couleurs:$("fk").value.split(",").map(function(s){return s.trim()}).filter(Boolean),livraison:"",indisponible:$("fs").checked,images:PH};
  if(EDIT>=0)DATA[EDIT]=o;else DATA.unshift(o);$("form").hidden=true;persist()};
 $("rail").addEventListener("click",function(e){var a=e.target.getAttribute("data-e"),x=e.target.getAttribute("data-x");if(a!==null)openForm(+a);if(x!==null&&confirm("Supprimer cette annonce ?")){DATA.splice(+x,1);persist()}});
-$("add").onclick=function(){openForm(-1)};$("cancel").onclick=function(){$("form").hidden=true};
+document.addEventListener("click",function(e){var t=e.target.closest("[data-cat]");if(!t)return;e.preventDefault();CAT=t.getAttribute("data-cat");render(DATA);document.getElementById("drawer").classList.remove("open");document.getElementById("nouveautes").scrollIntoView()});
+$("add").onclick=function(){openForm(-1)};
+var CUR=null,CC="";
+function det(i){var p=DATA[i];CUR=p;CC=(p.couleurs&&p.couleurs[0])||"";drawDet();$("det").hidden=false}
+function drawDet(){var p=CUR,ims=(p.images||[]).filter(function(m){return !CC||!m.couleur||m.couleur===CC});if(!ims.length)ims=p.images||[];
+ var g=$("dg");g.innerHTML="";ims.forEach(function(m){var im=document.createElement("img");im.src=m.src;im.alt="";g.appendChild(im)});
+ $("dn").textContent=p.nom;$("dp").innerHTML=p.prixBarre?'<b>'+eur(p.prix)+'</b><s>'+eur(p.prixBarre)+'</s>':eur(p.prix);
+ var c=$("dc");c.innerHTML="";(p.couleurs||[]).forEach(function(x){var b=document.createElement("button");b.textContent=x;if(x===CC)b.className="on";b.onclick=function(){CC=x;drawDet()};c.appendChild(b)});
+ $("ds").textContent=(p.tailles&&p.tailles.length)?"Tailles : "+p.tailles.join(" · "):"";
+ $("dd").textContent=p.description||"";var f=$("df");f.innerHTML="";(p.caracteristiques||[]).forEach(function(x){var l=document.createElement("li");l.textContent=x;f.appendChild(l)});
+ var o=$("do");o.href=$("tg").href.replace(/\?.*/,"")+"?start="+p.id;o.style.display=p.indisponible?"none":"block"}
+$("dx").onclick=function(){$("det").hidden=true};
+$("rail").addEventListener("click",function(e){if(e.target.closest("button"))return;var c=e.target.closest("[data-c]");if(c)det(+c.getAttribute("data-c"))});$("cancel").onclick=function(){$("form").hidden=true};
 $("exp").onclick=function(){var b=new Blob([JSON.stringify({boutique:BOUTIQUE,produits:DATA},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="produits.json";a.click()};
 $("rst").onclick=function(){if(confirm("Annuler toutes mes modifications locales ?")){try{localStorage.removeItem("riamo-prods")}catch(e){}location.reload()}};
 document.getElementById("cart").onclick=function(){
