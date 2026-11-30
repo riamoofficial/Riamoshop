@@ -147,7 +147,7 @@ function render(list){
   d.querySelector(".sz").textContent=(p.tailles||[]).join(" · ")+((p.couleurs||[]).length?" — "+p.couleurs.join(", "):"");
   rail.appendChild(d)})}
 function liste(d){if(Array.isArray(d))return d;for(var k in d){if(Array.isArray(d[k]))return d[k]}return null}
-fetch("produits.json").then(function(r){return r.json()}).then(function(d){var b=d&&d.boutique&&d.boutique.telegram_bot;if(b&&b!=="NOM_DE_TON_BOT")document.getElementById("tg").href="https://t.me/"+b.replace("@","");BOUTIQUE=(d&&d.boutique)||{};var l=liste(d);load(l&&l.length?l:FALLBACK)}).catch(function(){load(FALLBACK)});
+fetch("produits.json?v="+Date.now()).then(function(r){return r.json()}).then(function(d){var b=d&&d.boutique&&d.boutique.telegram_bot;if(b&&b!=="NOM_DE_TON_BOT")document.getElementById("tg").href="https://t.me/"+b.replace("@","");BOUTIQUE=(d&&d.boutique)||{};var l=liste(d);load(l&&l.length?l:FALLBACK)}).catch(function(){load(FALLBACK)});
 document.getElementById("rail").addEventListener("click",function(e){var i=e.target.getAttribute("data-i");if(i===null)return;cart.push(PRODUITS[i]);document.getElementById("count").textContent=cart.length});
 // ===== Espace admin (ajouter / modifier / supprimer) =====
 var EDIT=-1,PH=[];function $(id){return document.getElementById(id)}

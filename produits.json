@@ -11,6 +11,198 @@
   },
   "produits": [
     {
+      "id": "ensemblezip",
+      "marque": "",
+      "nom": "Ensemble survêtement noir – veste zippée à capuche + jogging",
+      "description": "Un ensemble noir sobre et moderne pour le quotidien. Veste zippée à capuche, détail zippé sur le torse et jogging assorti.",
+      "caracteristiques": [
+        "Capuche à cordons",
+        "Détail zippé sur le torse",
+        "Poche zippée sur la manche",
+        "Jogging à cordon de serrage"
+      ],
+      "prix": 59.9,
+      "prixBarre": null,
+      "tailles": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "couleurs": [
+        "Noir"
+      ],
+      "livraison": "",
+      "indisponible": false,
+      "images": [
+        {
+          "src": "images/ensemble-zip.jpg",
+          "couleur": "Noir"
+        }
+      ]
+    },
+    {
+      "id": "ensemblekaki",
+      "marque": "",
+      "nom": "Ensemble chemisette + pantalon vert kaki",
+      "description": "Un ensemble kaki décontracté et élégant : chemisette à poches poitrine et pantalon droit assorti.",
+      "caracteristiques": [
+        "Chemisette à manches courtes",
+        "2 poches poitrine à rabat",
+        "Pantalon coupe droite",
+        "Coloris vert kaki"
+      ],
+      "prix": 49.9,
+      "prixBarre": null,
+      "tailles": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "couleurs": [
+        "Vert kaki"
+      ],
+      "livraison": "",
+      "indisponible": false,
+      "images": [
+        {
+          "src": "images/ensemble-kaki.jpg",
+          "couleur": "Vert kaki"
+        }
+      ]
+    },
+    {
+      "id": "pullcolroule",
+      "marque": "",
+      "nom": "Pull col roulé fin",
+      "description": "Le basique chaud de la saison. Col roulé et coupe ajustée, il se porte seul ou sous une veste.",
+      "caracteristiques": [
+        "Col roulé",
+        "Maille fine",
+        "Bords-côtes aux poignets et en bas",
+        "Coupe ajustée"
+      ],
+      "prix": 29.9,
+      "prixBarre": null,
+      "tailles": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "couleurs": [
+        "Noir",
+        "Gris anthracite"
+      ],
+      "livraison": "",
+      "indisponible": false,
+      "images": [
+        {
+          "src": "images/pull-noir.jpg",
+          "couleur": "Noir"
+        },
+        {
+          "src": "images/pull-gris.jpg",
+          "couleur": "Gris anthracite"
+        }
+      ]
+    },
+    {
+      "id": "tshirtnoir",
+      "marque": "",
+      "nom": "T-shirt noir col rond",
+      "description": "Le basique indispensable de la garde-robe. Noir intense, coupe droite, facile à associer.",
+      "caracteristiques": [
+        "Col rond",
+        "Manches courtes",
+        "Coupe droite"
+      ],
+      "prix": 14.9,
+      "prixBarre": null,
+      "tailles": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "couleurs": [
+        "Noir"
+      ],
+      "livraison": "",
+      "indisponible": false,
+      "images": [
+        {
+          "src": "images/tshirt-noir.jpg",
+          "couleur": "Noir"
+        }
+      ]
+    },
+    {
+      "id": "gilet",
+      "marque": "",
+      "nom": "Gilet multipoches sans manches",
+      "description": "Un gilet utilitaire au style workwear : fermeture zippée, poches poitrine à rabat et poches zippées. À porter sur un t-shirt ou un pull.",
+      "caracteristiques": [
+        "Fermeture zippée devant",
+        "Poches poitrine à rabat",
+        "Poches zippées en bas",
+        "5 coloris au choix"
+      ],
+      "prix": 34.9,
+      "prixBarre": null,
+      "tailles": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "couleurs": [
+        "Bleu gris",
+        "Noir",
+        "Kaki",
+        "Beige",
+        "Denim"
+      ],
+      "livraison": "",
+      "indisponible": false,
+      "images": [
+        {
+          "src": "images/gilet-bleu-1.jpg",
+          "couleur": "Bleu gris"
+        },
+        {
+          "src": "images/gilet-bleu-2.jpg",
+          "couleur": "Bleu gris"
+        },
+        {
+          "src": "images/gilet-noir.jpg",
+          "couleur": "Noir"
+        },
+        {
+          "src": "images/gilet-kaki.jpg",
+          "couleur": "Kaki"
+        },
+        {
+          "src": "images/gilet-beige.jpg",
+          "couleur": "Beige"
+        },
+        {
+          "src": "images/gilet-denim-1.jpg",
+          "couleur": "Denim"
+        },
+        {
+          "src": "images/gilet-denim-2.jpg",
+          "couleur": "Denim"
+        }
+      ]
+    },
+    {
       "id": "ensemblenoir",
       "marque": "",
       "nom": "Ensemble survêtement noir – veste à capuche matelassée + jogging",
