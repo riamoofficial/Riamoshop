@@ -103,7 +103,7 @@ footer a{display:block;color:var(--text);text-decoration:none;padding:4px 0}
 <footer>
 <div><h4>INFORMATIONS</h4><a href="#">CGV</a><a href="#">Mentions légales</a><a href="#">Livraisons – Retours</a></div>
 <div><h4>MENU</h4><a href="#nouveautes">Nouveautés</a><a href="#vetements">Vêtements</a><a href="#">Chaussures</a><a href="#">Déstockage</a><a href="#">Contact</a></div>
-<div class="copy">© RIAMO SHOP · <a href="#" id="admlink" style="display:inline">Admin</a></div>
+<div class="copy">© RIAMO SHOP · <a href="#" id="admlink" style="display:inline">Admin</a> · <span id="etat"></span></div>
 </footer>
 
 <a class="tg" id="tg" href="https://t.me/" target="_blank" rel="noopener">✈ Commander sur Telegram</a>
@@ -133,11 +133,11 @@ footer a{display:block;color:var(--text);text-decoration:none;padding:4px 0}
 var BOUTIQUE={},DATA=[],ADMIN=false,T=["S","M","L","XL","XXL"];
 function P(id,nom,prix,c,im){return{id:id,marque:"",nom:nom,prix:prix,prixBarre:null,tailles:T,couleurs:c,indisponible:false,images:im.map(function(s){return{src:"images/"+s+".jpg",couleur:""}})}}
 var FALLBACK=[P("parkasherpa","Parka longue à capuche doublée sherpa",59,[],[]),P("doudoune","Doudoune",49,["Noir"],["doudoune-face"]),P("parkamatelassee","Parka matelassée longue à capuche",69,["Noir","Bleu marine"],["long-noir-face","long-marine-face"]),P("doudounelegere","Doudoune légère à capuche",39,["Noir","Bleu marine"],["legere-noir-face"]),P("vestekaki","Veste à capuche zippée vert kaki",59,["Vert kaki"],["softshell-vert"]),P("blousoncuir","Blouson aspect cuir grainé",89,["Noir","Marron"],["cuir-noir-face"]),P("doudounecuir","Doudoune à capuche aspect cuir",79,["Noir"],["simili-face"])];
-function load(base){var s=null;try{s=JSON.parse(localStorage.getItem("riamo-prods"))}catch(e){}DATA=(s&&s.length)?s:base;DATA.forEach(function(p){p.marque=""});render(DATA)}
+function load(base,src){var s=null,loc=/^(localhost|127\.)/.test(location.hostname);try{if(loc)s=JSON.parse(localStorage.getItem("riamo-prods"))}catch(e){}if(s&&s.length){DATA=s;src="mémoire locale"}else DATA=base;DATA.forEach(function(p){p.marque=""});render(DATA);var e=document.getElementById("etat");if(e)e.textContent=DATA.length+" annonces ("+src+")"}
 var cart=[],PRODUITS=[],eur=function(n){return Number(n).toFixed(2).replace(".",",").replace(",00","")+"€"};
 function render(list){
  PRODUITS=list;var rail=document.getElementById("rail");rail.innerHTML="";
- list.forEach(function(p,i){
+ list.forEach(function(p,i){try{
   var d=document.createElement("div");d.className="p";
   var im=p.images&&p.images[0]?p.images[0].src:"";
   d.innerHTML='<div class="img">'+(im?'<img alt="" loading="lazy">':'Photo')+(p.indisponible?'<span class="out">ÉPUISÉ</span>':'<button class="add" data-i="'+i+'" aria-label="Ajouter">+</button>')+'</div><h3></h3><div class="pr"></div><div class="sz"></div>';
@@ -145,9 +145,9 @@ function render(list){
   d.querySelector("h3").textContent=p.nom;if(ADMIN){var a=document.createElement("div");a.className="ad";a.innerHTML='<button data-e="'+i+'">Modifier</button><button data-x="'+i+'">Supprimer</button>';d.appendChild(a)}
   d.querySelector(".pr").innerHTML=p.prixBarre?'<b>'+eur(p.prix)+'</b><s>'+eur(p.prixBarre)+'</s>':eur(p.prix);
   d.querySelector(".sz").textContent=(p.tailles||[]).join(" · ")+((p.couleurs||[]).length?" — "+p.couleurs.join(", "):"");
-  rail.appendChild(d)})}
+  rail.appendChild(d)}catch(e){}})}
 function liste(d){if(Array.isArray(d))return d;for(var k in d){if(Array.isArray(d[k]))return d[k]}return null}
-fetch("produits.json?v="+Date.now()).then(function(r){return r.json()}).then(function(d){var b=d&&d.boutique&&d.boutique.telegram_bot;if(b&&b!=="NOM_DE_TON_BOT")document.getElementById("tg").href="https://t.me/"+b.replace("@","");BOUTIQUE=(d&&d.boutique)||{};var l=liste(d);load(l&&l.length?l:FALLBACK)}).catch(function(){load(FALLBACK)});
+fetch("produits.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){var b=d&&d.boutique&&d.boutique.telegram_bot;if(b&&b!=="NOM_DE_TON_BOT")document.getElementById("tg").href="https://t.me/"+b.replace("@","");BOUTIQUE=(d&&d.boutique)||{};var l=liste(d);load(l&&l.length?l:FALLBACK,l&&l.length?"produits.json":"secours")}).catch(function(e){load(FALLBACK,"secours, erreur : "+(e&&e.message))});
 document.getElementById("rail").addEventListener("click",function(e){var i=e.target.getAttribute("data-i");if(i===null)return;cart.push(PRODUITS[i]);document.getElementById("count").textContent=cart.length});
 // ===== Espace admin (ajouter / modifier / supprimer) =====
 var EDIT=-1,PH=[];function $(id){return document.getElementById(id)}
