@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://riamoshop.pages.dev/sitemap.xml

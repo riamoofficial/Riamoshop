@@ -1,0 +1,9 @@
+RIAMO – affiliation Amazon + sécurité
+1) Lance install.sh dans Termux (voir le message de Claude).
+2) Complète les zones jaunes "À COMPLÉTER" dans mentions-legales.html, confidentialite.html, cgv.html.
+3) Ajoute tes produits Amazon dans amazon.json :
+   {"produits":[{"titre":"Nom du produit","asin":"B0XXXXXXXX","note":"Pourquoi tu le recommandes"}]}
+   (l'ASIN est le code de 10 caractères dans l'adresse du produit, après /dp/)
+4) Autres sites : copie affiliation.js, affiliation.html et confidentialite.html dans chaque projet et ajoute
+   <script src="affiliation.js" defer></script> avant </body>.
+Règles Amazon : ne jamais afficher de prix Amazon écrit à la main, ne pas masquer les liens, garder la mention partout.
